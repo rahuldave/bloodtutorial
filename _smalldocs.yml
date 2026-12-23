@@ -12,6 +12,7 @@ project:
     - node tools/sync-exercises.mjs
   post-render:
     - node tools/test-wasm.mjs --site
+    - node tools/check-site.mjs
   resources:
     - "assets/**"
     - "sources/guides/*.txt"
@@ -20,14 +21,30 @@ project:
     - "wasm-build.json"
     - "lessons.json"
     - "*/demo.wasm"
-    - "*/*.blood"
-    - "07-packages/fare/*.blood"
-    - "10-ui/terminal-app/*.blood"
+    - "*/main.blood"
+    - "*/main_tests.blood"
+    - "*/browser.blood"
+    - "*/package.blood"
+    - "07-packages/workspace.blood"
+    - "07-packages/fare/fare.blood"
+    - "07-packages/fare/package.blood"
+    - "10-ui/terminal-app/main.blood"
+    - "10-ui/terminal-app/main_tests.blood"
+    - "10-ui/terminal-app/package.blood"
     - "12-ffi-wasm/host.c"
     - "*/native-output.txt"
     - "10-ui/terminal-app/native-output.txt"
-    - "exercises/**/*.blood"
-    - "exercises/**/host.c"
+    - "exercises/*/main.blood"
+    - "exercises/*/main_tests.blood"
+    - "exercises/*/package.blood"
+    - "exercises/07-packages/workspace.blood"
+    - "exercises/07-packages/fare/fare.blood"
+    - "exercises/07-packages/fare/package.blood"
+    - "exercises/10-ui/terminal-app/main.blood"
+    - "exercises/10-ui/terminal-app/main_tests.blood"
+    - "exercises/10-ui/terminal-app/package.blood"
+    - "exercises/12-ffi-wasm/browser.blood"
+    - "exercises/12-ffi-wasm/host.c"
 
 website:
   title: Blood tutorial
