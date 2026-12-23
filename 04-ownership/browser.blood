@@ -1,0 +1,6 @@
+namespace loans
+
+@export("lesson")
+pub fn browser(input: u32) -> u32 {
+    combined_score(input)
+}

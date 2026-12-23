@@ -1,0 +1,18 @@
+namespace binary
+
+pub fn low_byte(value: u32) -> u32 {
+    let bytes = std.bytes.Bytes.new()
+    bytes.push_u32_le(value)
+    bytes.view_of()[0].to_u32()
+}
+
+priv fn round_trip(value: u32) -> u32 {
+    let bytes = std.bytes.Bytes.new()
+    bytes.push_u32_le(value)
+    let reader = std.bytes.Reader.new(bytes)
+    reader.u32_le() ?? 0
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${low_byte(513)}\n")?
+}

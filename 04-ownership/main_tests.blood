@@ -1,0 +1,6 @@
+namespace loans
+
+test "a clone owns an independent vector" {
+    assert combined_score(0) == 25
+    assert combined_score(7) == 39
+}

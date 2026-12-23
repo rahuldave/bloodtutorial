@@ -1,0 +1,6 @@
+namespace vocabulary
+
+test "the longer name gives up order" {
+    assert ordered_second(1) == 30
+    assert unordered_second(1) == 40
+}

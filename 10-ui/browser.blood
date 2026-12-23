@@ -1,0 +1,6 @@
+namespace interface
+
+@export("lesson")
+pub fn browser(input: u32) -> u32 {
+    after_clicks(input)
+}

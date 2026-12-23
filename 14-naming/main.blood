@@ -1,0 +1,17 @@
+namespace vocabulary
+
+pub fn ordered_second(index: u32) -> u32 {
+    let values: Vec<u32> = [10, 20, 30, 40]
+    let _ = values.remove(index.to_u64()) ?? 0
+    values[1]
+}
+
+pub fn unordered_second(index: u32) -> u32 {
+    let values: Vec<u32> = [10, 20, 30, 40]
+    let _ = values.swap_remove(index.to_u64()) ?? 0
+    values[1]
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${ordered_second(1)}\n")?
+}

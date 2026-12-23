@@ -1,0 +1,69 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.md
+    - sources.md
+    - "**/index.md"
+    - "!build/**"
+  pre-render:
+    - node tools/build.mjs
+    - node tools/test-wasm.mjs
+  post-render:
+    - node tools/test-wasm.mjs --site
+  resources:
+    - "assets/**"
+    - "sources/guides/*.txt"
+    - "sources/LICENSE.blood"
+    - "sources/compiler-version.txt"
+    - "wasm-build.json"
+    - "lessons.json"
+    - "*/demo.wasm"
+    - "*/*.blood"
+    - "07-packages/fare/*.blood"
+    - "10-ui/terminal-app/*.blood"
+    - "12-ffi-wasm/host.c"
+    - "*/native-output.txt"
+    - "10-ui/terminal-app/native-output.txt"
+
+website:
+  title: Blood tutorial
+  description: Learn Blood through source, tests, native programs, and compiled browser examples.
+  repo-url: https://github.com/rahuldave/bloodtutorial
+  page-navigation: true
+  navbar:
+    left:
+      - href: index.md
+        text: Start here
+      - href: sources.md
+        text: Sources and coverage
+  sidebar:
+    style: floating
+    contents:
+      - href: index.md
+        text: Setup
+      - 01-first-program/index.md
+      - 02-standard-library/index.md
+      - 03-language/index.md
+      - 04-ownership/index.md
+      - 05-effects/index.md
+      - 06-bytes/index.md
+      - 07-packages/index.md
+      - 08-concurrency/index.md
+      - 09-testing/index.md
+      - 10-ui/index.md
+      - 11-performance/index.md
+      - 12-ffi-wasm/index.md
+      - 13-style/index.md
+      - 14-naming/index.md
+      - 15-traps/index.md
+      - 10-ui/terminal-app/index.md
+      - sources.md
+  page-footer:
+    left: Blood 0.0.19
+    right: Built with Smalldocs
+
+theme: cosmo
+toc: true
+code-copy: true
+css: assets/tutorial.css

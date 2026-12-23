@@ -1,0 +1,8 @@
+namespace idioms
+
+test "the door has one state at a time" {
+    assert door_code(0) == 0
+    assert door_code(1) == 1
+    assert door_code(2) == 2
+    assert door_code(3) == 0
+}

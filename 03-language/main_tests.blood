@@ -1,0 +1,7 @@
+namespace syntax
+
+test "match handles both shapes" {
+    assert area(.Square(4)) == 16
+    assert area(.Rectangle { width: 5, height: 3 }) == 15
+    assert shape_area(8) == 64
+}

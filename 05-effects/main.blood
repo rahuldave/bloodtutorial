@@ -1,0 +1,29 @@
+namespace failures
+
+@derive(Copy)
+pub struct TooMany { pub requested: u32 }
+
+pub service Capacity {
+    fn maximum() -> u32
+}
+
+pub layer Standard: Capacity {
+    fn maximum() -> u32 { 12 }
+}
+
+pub fn checked_seats(guests: u32) -> u32 needs { Capacity } fails { TooMany } {
+    if guests > Capacity.maximum() {
+        fail TooMany { requested: guests }
+    }
+    guests * 2
+}
+
+pub fn safe_seats(guests: u32) -> u32 {
+    provide { Standard } {
+        checked_seats(guests) ?? 24
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${safe_seats(15)}\n")?
+}

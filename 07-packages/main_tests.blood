@@ -1,0 +1,6 @@
+namespace packagesdemo
+
+test "the app calls its local dependency" {
+    assert total_price(0) == 3
+    assert total_price(3) == 24
+}

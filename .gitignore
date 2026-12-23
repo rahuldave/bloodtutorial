@@ -1,0 +1,12 @@
+.DS_Store
+.blood/
+**/.blood/
+_site/
+.venv/
+build/
+*.o
+*.dylib
+*.so
+*.a
+*.log
+**/_*.md

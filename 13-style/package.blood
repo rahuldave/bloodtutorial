@@ -1,0 +1,6 @@
+Package {
+    name: "idioms"
+    version: "0.1.0"
+    entry: "idioms.main"
+    ffi: Ffi { symbols: ["lesson"] }
+}

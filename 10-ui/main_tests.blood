@@ -1,0 +1,10 @@
+namespace interface
+
+test "messages change state without a window" {
+    let state = State {}
+    update(mut state, .Increment)
+    update(mut state, .Increment)
+    assert state.count == 2
+    update(mut state, .Reset)
+    assert state.count == 0
+}

@@ -1,0 +1,6 @@
+namespace foreign
+
+test "the shared calculation has a native test" {
+    assert transform(0) == 1
+    assert transform(7) == 22
+}

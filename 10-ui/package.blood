@@ -1,0 +1,6 @@
+Package {
+    name: "interface"
+    version: "0.1.0"
+    entry: "interface.main"
+    ffi: Ffi { symbols: ["lesson"] }
+}

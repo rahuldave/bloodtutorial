@@ -1,0 +1,24 @@
+namespace tasksdemo
+
+pub fn sum_to(count: u32) -> u32 {
+    let total: u32 = 0
+    for i in 0..count {
+        total += i + 1
+    }
+    total
+}
+
+priv fn two_batches(count: u32) -> u32 {
+    sum_to(count) + sum_to(count)
+}
+
+pub fn parallel_batches(count: u32) -> u32 needs { std.tasks.Tasks } {
+    let (first, second) = all { sum_to(count), sum_to(count) }
+    first + second
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    provide { std.tasks.PoolTasks } {
+        std.sys.Stdio.write_out("${parallel_batches(10)}\n")?
+    }
+}

@@ -1,0 +1,28 @@
+namespace loans
+
+priv fn total(scores: Vec<u32>) -> u32 {
+    let sum: u32 = 0
+    for score in scores {
+        sum += score
+    }
+    sum
+}
+
+priv fn append(mut scores: Vec<u32>, score: u32) {
+    scores.push(score)
+}
+
+priv fn consume(move scores: Vec<u32>) -> u32 {
+    total(scores)
+}
+
+pub fn combined_score(start: u32) -> u32 {
+    let scores: Vec<u32> = [start, 10]
+    let snapshot = scores.clone()
+    append(mut scores, 5)
+    total(snapshot) + consume(move scores)
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${combined_score(7)}\n")?
+}

@@ -1,0 +1,13 @@
+namespace binary
+
+test "integer encoding has an explicit byte order" {
+    assert low_byte(513) == 1
+    assert round_trip(65535) == 65535
+}
+
+test "text validation preserves UTF-8" {
+    let bytes = std.bytes.Bytes.new()
+    bytes.push_str("café")
+    assert bytes.len() == 5
+    assert bytes.to_str()? == "café"
+}

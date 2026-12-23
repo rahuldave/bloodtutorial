@@ -1,0 +1,6 @@
+Package {
+    name: "failures"
+    version: "0.1.0"
+    entry: "failures.main"
+    ffi: Ffi { symbols: ["lesson"] }
+}

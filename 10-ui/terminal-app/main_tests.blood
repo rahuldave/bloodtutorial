@@ -1,0 +1,10 @@
+namespace termcounter
+
+test "commands update the count and quit ends the session" {
+    let count: u32 = 0
+    assert apply(mut count, "+")
+    assert count == 1
+    assert apply(mut count, "reset")
+    assert count == 0
+    assert !apply(mut count, "quit")
+}
