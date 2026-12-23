@@ -1,0 +1,8 @@
+namespace loans
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let values: Vec<u32> = [1, 2]
+    let snapshot = values.view_of()
+    values.push(3)
+    std.sys.Stdio.write_out("${snapshot.len()}\n")?
+}

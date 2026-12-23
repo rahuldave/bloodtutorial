@@ -1,0 +1,6 @@
+namespace intro
+
+test "three seats per guest" {
+    assert seats(0) == 0
+    assert seats(6) == 18
+}

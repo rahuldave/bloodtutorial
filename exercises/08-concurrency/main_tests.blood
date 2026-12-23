@@ -1,0 +1,16 @@
+namespace tasksdemo
+
+test "three tasks agree with sequential work" {
+    provide { std.tasks.PoolTasks } {
+        assert parallel_batches(10) == three_batches(10)
+        assert parallel_batches(10) == 165
+        assert parallel_batches(0) == 0
+    }
+}
+
+test "the parent catches a failed child" {
+    provide { std.tasks.PoolTasks } {
+        let batch = try { failing_batches()? } catch { BatchFailed { batch } => batch }
+        assert batch == 2
+    }
+}

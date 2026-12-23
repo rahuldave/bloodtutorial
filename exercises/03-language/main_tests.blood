@@ -1,0 +1,8 @@
+namespace syntax
+
+test "triangle areas round downward" {
+    assert area(.Triangle { base: 4, height: 3 }) == 6
+    assert area(.Triangle { base: 3, height: 3 }) == 4
+    assert area(.Triangle { base: 0, height: 3 }) == 0
+    assert area(.Square(4)) == 16
+}

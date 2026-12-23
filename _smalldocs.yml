@@ -9,6 +9,7 @@ project:
   pre-render:
     - node tools/build.mjs
     - node tools/test-wasm.mjs
+    - node tools/sync-exercises.mjs
   post-render:
     - node tools/test-wasm.mjs --site
   resources:
@@ -25,6 +26,8 @@ project:
     - "12-ffi-wasm/host.c"
     - "*/native-output.txt"
     - "10-ui/terminal-app/native-output.txt"
+    - "exercises/**/*.blood"
+    - "exercises/**/host.c"
 
 website:
   title: Blood tutorial
@@ -39,6 +42,8 @@ website:
         text: Start here
       - href: sources.md
         text: Sources and coverage
+      - href: exercises/index.md
+        text: Exercises
   sidebar:
     style: floating
     contents:
@@ -60,6 +65,7 @@ website:
       - 14-naming/index.md
       - 15-traps/index.md
       - 10-ui/terminal-app/index.md
+      - exercises/index.md
       - sources.md
   page-footer:
     left: Blood 0.0.19

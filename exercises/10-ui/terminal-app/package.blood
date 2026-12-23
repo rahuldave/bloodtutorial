@@ -1,0 +1,5 @@
+Package {
+    name: "termcounter"
+    version: "0.1.0"
+    entry: "termcounter.main"
+}

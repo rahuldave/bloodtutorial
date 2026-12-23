@@ -1,0 +1,9 @@
+namespace testingdemo
+
+pub fn page_count(rows: u32) -> u32 {
+    rows / 25
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${page_count(26)}\n")?
+}

@@ -1,0 +1,6 @@
+namespace foreign
+
+test "native transform maps zero to two and seven to thirty" {
+    assert transform(0) == 2
+    assert transform(7) == 30
+}

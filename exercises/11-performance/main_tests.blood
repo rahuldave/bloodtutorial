@@ -1,0 +1,8 @@
+namespace speed
+
+test "the formula preserves results without allocating" {
+    assert checked_sum(0) == 0
+    assert checked_sum(1) == 1
+    assert checked_sum(100) == 5050
+    assert checked_sum(10000) == 50005000
+}

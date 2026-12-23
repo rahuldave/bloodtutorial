@@ -1,0 +1,8 @@
+namespace binary
+
+test "big endian puts the highest byte first" {
+    assert first_byte(513) == 0
+    assert first_byte(0x01020304) == 1
+    assert round_trip(513) == 513
+    assert round_trip(65535) == 65535
+}

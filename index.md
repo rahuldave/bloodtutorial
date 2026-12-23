@@ -29,9 +29,15 @@ A native program is an executable for your computer's operating system and proce
 |---|---|
 | macOS | macOS 15 or newer, Apple Silicon, and Xcode Command Line Tools |
 | Linux x86-64 | glibc 2.27 or newer, Clang 16 or newer, and an x86-64-v3 CPU |
-| Linux arm64 | glibc 2.27 or newer, Clang 16 or newer, and a suitable Armv8.2 CPU |
+| Linux arm64 | glibc 2.27 or newer, Clang 16 or newer, and an Armv8.2 CPU with dot-product instructions for the default target |
 
-For an older supported Linux processor, read Blood's CPU requirements and consider `BLOOD_CPU=generic`. Windows support is experimental in this Blood release. The commands here use a POSIX shell, a program that runs commands using rules shared by macOS and Linux. Use a supported Linux environment such as WSL2 for that workflow.
+On macOS, install the Xcode Command Line Tools if they are missing:
+
+```sh
+xcode-select --install
+```
+
+Blood programs built on Linux arm64 default to Armv8.2 with dot-product instructions. Set `BLOOD_CPU=generic` to build without that requirement. The prebuilt Linux x86-64 compiler itself requires an x86-64-v3 CPU. Windows support is experimental in this Blood release. The commands here use a POSIX shell, a program that runs commands using rules shared by macOS and Linux. Use a supported Linux environment such as WSL2 for that workflow.
 
 Download and inspect Blood's official installer before running it:
 
@@ -43,11 +49,19 @@ export PATH="$HOME/.blood/bin:$PATH"
 blood --version
 ```
 
-Add the PATH line to your shell configuration if new terminals cannot find `blood`. The setup used for this tutorial added it to `~/.zshrc` on the Mac where these examples were built.
+Add the PATH line to your shell's startup file so that new terminals can find `blood`. Use `~/.zshrc` for Zsh, `~/.bashrc` for Bash on Linux, or `~/.bash_profile` for Bash on macOS.
+
+Check your native Clang version:
+
+```sh
+clang --version
+```
+
+Clang must be 16 or newer.
 
 The site tools need Node.js, `make`, and `uv`. Node runs the build helper and checks compiled Wasm. The `uvx` command runs the pinned Smalldocs version without adding it to your global Python environment.
 
-Install those tools from their official package sources if they are missing. On macOS with Homebrew, `brew install node uv` supplies Node and uv. The Xcode tools supply `make`.
+On Linux, follow the official [Node.js installation instructions](https://nodejs.org/en/download) and [uv installation instructions](https://docs.astral.sh/uv/getting-started/installation/) if those tools are missing. On macOS with Homebrew, `brew install node uv` supplies Node and uv. The Xcode tools supply `make`.
 
 ## Run your first example
 
@@ -94,6 +108,15 @@ export BLOOD_CC=clang
 export BLOOD_WASM_LD=wasm-ld
 ```
 
+Check the Clang compiler selected for browser builds:
+
+```sh
+"${BLOOD_CC:-clang}" --version
+"${BLOOD_CC:-clang}" --print-targets
+```
+
+These commands use `BLOOD_CC` when set, or `clang` otherwise. The version must be 16 or newer. The target list must include `wasm32`.
+
 When those variables are unset, the build helper searches the PATH and common Homebrew locations. It can also use `wasm-ld` from an installed Rust toolchain. Rust is not required when a suitable standalone linker is available.
 
 From the repository root, build and test every browser module:
@@ -112,7 +135,7 @@ Edit the actual `.blood` files in the example's folder. The source blocks in Mar
 
 If you deliberately change a browser example's answers, update its `cases` entry in `lessons.json`. Each case pairs an input with its expected result. Both `make test` and `make render` check those pairs.
 
-After an exercise that intentionally breaks the code, restore the working version before the full build.
+In a numbered example folder at the repository root, restore any code that you intentionally broke before the full build. Keep the deliberate errors in the separate `exercises/` folders.
 
 The underlying compiler command for that example is:
 
@@ -120,6 +143,8 @@ The underlying compiler command for that example is:
 cd 01-first-program
 blood build intro --target wasm32-unknown-unknown --emit cdylib -o demo.wasm
 ```
+
+In the Wasm command, `intro` is the namespace to build. In the native command, `intro.main` names the `main` function inside that namespace.
 
 The file `browser.blood` defines the exported function. The file `main.blood` contains the calculation and native entry point. Each chapter links its compiled `demo.wasm` for download.
 
@@ -133,6 +158,8 @@ From the repository root, run:
 make render
 make preview
 ```
+
+Stop a preview started with `make preview` by pressing Ctrl-C when you finish reading.
 
 The render command uses Smalldocs 0.5.13. Its pre-render step compiles the Wasm modules, updates the code blocks from the source files, and checks the compiled results. Smalldocs then copies those modules into `_site/`.
 
@@ -149,6 +176,18 @@ make test
 ```
 
 The command runs native tests, checks, lints, builds, and executable runs for every example. It also compiles and checks the browser modules.
+
+The main test pass uses Blood's native test engine. The checks disable Blood's cache of test results, so each test runs again. They compare executable output with the output shown in each chapter. The [exercise solutions](exercises/index.md) cover every suggested change, including the deliberate compiler error, failing test, and runtime trap.
+
+For the full check, including every rendered Wasm panel, install the browser test tools and run:
+
+```sh
+npm ci
+npx playwright install chromium
+make verify
+```
+
+The browser check opens every Wasm panel and tests its form controls. Its temporary server and browser close when the check finishes.
 
 Native output is captured in each example's `native-output.txt` and shown in its chapter. The terminal app receives scripted input so that its actual output can be checked.
 

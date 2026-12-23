@@ -1,0 +1,9 @@
+namespace packagesdemo
+
+pub fn total_price(tickets: u32) -> u32 {
+    fare.subtotal(tickets) + 3
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${total_price(3)}\n")?
+}

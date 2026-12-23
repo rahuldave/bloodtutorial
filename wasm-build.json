@@ -225,7 +225,7 @@
         },
         {
           "path": "10-ui/terminal-app/main_tests.blood",
-          "sha256": "bed13c41c381eae0dcdc20a8b6cbd447ca2eb4c55bad76ad09f23654fcdf6a8e"
+          "sha256": "b1dc9fa0d133fbd9f6909c178e5e1b1f1cf19b4a36b90524a75b1bdf60c3f1ad"
         },
         {
           "path": "10-ui/terminal-app/package.blood",

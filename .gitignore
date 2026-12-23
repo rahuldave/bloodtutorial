@@ -4,6 +4,7 @@
 _site/
 .venv/
 build/
+node_modules/
 *.o
 *.dylib
 *.so

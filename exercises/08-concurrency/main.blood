@@ -1,0 +1,37 @@
+namespace tasksdemo
+
+pub fn sum_to(count: u32) -> u32 {
+    let total: u32 = 0
+    for i in 0..count {
+        total += i + 1
+    }
+    total
+}
+
+priv fn three_batches(count: u32) -> u32 {
+    sum_to(count) + sum_to(count) + sum_to(count)
+}
+
+pub fn parallel_batches(count: u32) -> u32 needs { std.tasks.Tasks } {
+    let (first, second, third) = all { sum_to(count), sum_to(count), sum_to(count) }
+    first + second + third
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    provide { std.tasks.PoolTasks } {
+        let _ = try { failing_batches()? } catch { BatchFailed { batch } => batch }
+        std.sys.Stdio.write_out("${parallel_batches(10)}\n")?
+    }
+}
+
+@derive(Copy)
+pub struct BatchFailed { pub batch: u32 }
+
+priv fn rejected_batch() -> u32 fails { BatchFailed } {
+    fail BatchFailed { batch: 2 }
+}
+
+pub fn failing_batches() -> u32 needs { std.tasks.Tasks } fails { BatchFailed } {
+    let (first, second, third) = all { sum_to(10), rejected_batch()?, sum_to(10) }
+    first + second + third
+}

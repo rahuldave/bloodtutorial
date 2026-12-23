@@ -8,3 +8,12 @@ test "commands update the count and quit ends the session" {
     assert count == 0
     assert !apply(mut count, "quit")
 }
+
+test "unknown and blank commands preserve the count" {
+    let count: u32 = 7
+    assert apply(mut count, "")
+    assert apply(mut count, "unknown")
+    assert count == 7
+    assert !apply(mut count, "quit")
+    assert count == 7
+}

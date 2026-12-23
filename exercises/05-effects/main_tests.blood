@@ -1,0 +1,9 @@
+namespace failures
+
+test "a small room reports the rejected request" {
+    provide { SmallRoom } {
+        assert checked_seats(4)? == 8
+        let requested = try { checked_seats(5)? } catch { TooMany { requested } => requested }
+        assert requested == 5
+    }
+}

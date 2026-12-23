@@ -85,6 +85,8 @@ if (!sourcesOnly) {
   const linker = [process.env.BLOOD_WASM_LD, which("wasm-ld"), "/opt/homebrew/opt/lld/bin/wasm-ld", rustLinker].find(executable);
   if (!cc || !linker) throw new Error("Wasm needs LLVM Clang with the wasm32 target and wasm-ld. See index.md for installation and BLOOD_CC/BLOOD_WASM_LD.");
   wasmEnv = { ...process.env, BLOOD_CC: cc, BLOOD_WASM_LD: linker };
+  mkdirSync(join(root, "build"), { recursive: true });
+  writeFileSync(join(root, "build/toolchain.json"), JSON.stringify({ cc, linker }) + "\n");
 }
 
 mkdirSync(join(root, "build"), { recursive: true });
@@ -100,7 +102,7 @@ for (const lesson of selected) {
   }
   if (lesson.topic === "ffi") snippet(lesson.folder, "host.c", "c");
   if (native) {
-    run(blood, ["test"], cwd);
+    run(blood, ["test", "--engine", "native"], cwd, { ...process.env, BLOOD_NO_VERDICT_CACHE: "1" });
     run(blood, ["check"], cwd);
     run(blood, ["lint"], cwd);
     const binary = join(root, "build", lesson.folder.replaceAll("/", "-"));
@@ -116,6 +118,10 @@ for (const lesson of selected) {
     } else {
       stdout = run(binary, [], cwd);
     }
+    if (lesson.topic !== "terminal") {
+      const example = lesson.cases.find(([input]) => input === lesson.initial);
+      if (!example || stdout !== `${example[1]}\n`) throw new Error(`Native output differs from the documented case: ${lesson.folder}`);
+    }
     writeChanged(join(cwd, "native-output.txt"), stdout);
     writeChanged(join(cwd, "_native_output.md"), `\`\`\`text\n${stdout.trimEnd()}\n\`\`\`\n`);
     if (lesson.topic === "ffi") {
@@ -125,7 +131,7 @@ for (const lesson of selected) {
       const origin = process.platform === "darwin" ? "@loader_path" : "$ORIGIN";
       run(process.env.BLOOD_CC || which("clang"), ["host.c", library, "-Wl,-rpath," + origin, "-o", ".blood/c-host"], cwd);
       const cOutput = run(join(cwd, ".blood/c-host"), [], cwd);
-      if (cOutput !== "22\n") throw new Error("C caller returned the wrong answer.");
+      if (cOutput !== stdout) throw new Error("C caller differs from the tested native answer.");
     }
   }
   if (!sourcesOnly && lesson.wasm !== false) {

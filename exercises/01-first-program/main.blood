@@ -1,0 +1,9 @@
+namespace intro
+
+pub fn seats(guests: u32) -> u32 {
+    guests * 3
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${seats(6)}\n")?
+}

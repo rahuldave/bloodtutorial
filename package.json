@@ -1,0 +1,7 @@
+{
+  "name": "bloodtutorial-checks",
+  "private": true,
+  "type": "module",
+  "scripts": { "test:browser": "node tools/test-browser.mjs" },
+  "devDependencies": { "playwright": "1.66.1" }
+}

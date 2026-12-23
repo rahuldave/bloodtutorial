@@ -1,0 +1,34 @@
+namespace idioms
+
+@derive(Copy)
+pub enum Door { Open, Closed, Locked }
+
+pub fn next(door: Door) -> Door {
+    match door {
+        .Open => .Closed,
+        .Closed => .Locked,
+        .Locked => .Open,
+    }
+}
+
+pub fn door_code(transitions: u32) -> u32 {
+    let door: Door = .Open
+    for _i in 0..transitions { door = next(door) }
+    match door { .Open => 0, .Closed => 1, .Locked => 2 }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let _ = update(.Open, .Lock)
+    std.sys.Stdio.write_out("${door_code(2)}\n")?
+}
+
+@derive(Copy)
+pub enum Msg { Open, Close, Lock }
+
+pub fn update(door: Door, msg: Msg) -> Door {
+    match msg {
+        .Open => .Open,
+        .Close => .Closed,
+        .Lock => match door { .Closed => .Locked, .Open => .Open, .Locked => .Locked },
+    }
+}

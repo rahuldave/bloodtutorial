@@ -1,0 +1,6 @@
+Package {
+    name: "vocabulary"
+    version: "0.1.0"
+    entry: "vocabulary.main"
+    ffi: Ffi { symbols: ["lesson", "alternate"] }
+}

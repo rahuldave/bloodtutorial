@@ -1,0 +1,25 @@
+namespace interface
+
+@derive(Copy)
+pub enum Msg { Increment, Decrement, Reset }
+
+@derive(Copy)
+pub struct State { pub count: u32 = 0 }
+
+pub fn update(mut state: State, move msg: Msg) {
+    match move msg {
+        .Increment => state.count += 1,
+        .Decrement => { if state.count > 0 { state.count -= 1 } },
+        .Reset => state.count = 0,
+    }
+}
+
+pub fn after_clicks(clicks: u32) -> u32 {
+    let state = State {}
+    for _i in 0..clicks { update(mut state, .Increment) }
+    state.count
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${after_clicks(0)}\n")?
+}
