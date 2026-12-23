@@ -29,6 +29,8 @@ project:
 website:
   title: Blood tutorial
   description: Learn Blood through source, tests, native programs, and compiled browser examples.
+  site-url: https://rahuldave.com/bloodtutorial/
+  favicon: assets/blood.svg
   repo-url: https://github.com/rahuldave/bloodtutorial
   page-navigation: true
   navbar:
@@ -63,7 +65,7 @@ website:
     left: Blood 0.0.19
     right: Built with Smalldocs
 
-theme: cosmo
+theme: folio
 toc: true
 code-copy: true
 css: assets/tutorial.css

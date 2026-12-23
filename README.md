@@ -2,6 +2,8 @@
 
 Learn Blood through small programs with visible source, tests, and compile commands. Smalldocs renders the Markdown into a site with live examples compiled to WebAssembly.
 
+Read [the published tutorial](https://rahuldave.com/bloodtutorial/). The site uses Folio, with light and dark modes.
+
 Start with [the tutorial](index.md). Each numbered folder contains an example. The [terminal counter](10-ui/terminal-app/index.md) has a separate folder and native run instructions.
 
 ## Get and run the examples
@@ -29,6 +31,16 @@ make preview
 The browser builds also need Node.js, Clang with the wasm32 target, and wasm-ld. Rendering uses uv to run Smalldocs 0.5.13. The [setup page](index.md) gives the exact commands.
 
 Every guide topic from `blood guide list` has a chapter. Read [Sources and coverage](sources.md) for the topic map, captured guides, and writing credits.
+
+## Publish updates
+
+Commit and push your source changes. Then publish from the repository root:
+
+```sh
+make publish
+```
+
+The command builds and checks the site, then pushes the rendered pages to the `gh-pages` branch. GitHub Pages serves that branch at the published address above.
 
 ## Edit an example
 

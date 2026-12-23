@@ -1,4 +1,4 @@
-.PHONY: wasm test render preview
+.PHONY: wasm test render preview publish
 
 wasm:
 	node tools/build.mjs
@@ -13,3 +13,6 @@ render:
 
 preview:
 	uvx --from smalldocs==0.5.13 smalldocs preview .
+
+publish: render
+	uvx --from smalldocs==0.5.13 smalldocs publish gh-pages . --no-render
