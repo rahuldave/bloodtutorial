@@ -20,7 +20,7 @@ blood run
 
 ## Build the tutorial
 
-The build commands need `make` and Node.js. Browser builds also need Clang with the `wasm32` target and `wasm-ld`. Rendering uses `uv` to run Smalldocs 0.5.13. The [setup page](index.md) gives the exact commands.
+The build commands need `make` and Node.js. Browser builds also need LLVM Clang 20 or newer with the `wasm32` target and `wasm-ld`. Rendering uses `uv` to run Smalldocs 0.5.13. The [setup page](index.md) gives the exact commands.
 
 From the repository root:
 

@@ -76,17 +76,23 @@ if (!compiler.startsWith("blood 0.0.19 ")) throw new Error(`This tutorial requir
 
 let wasmEnv;
 if (!sourcesOnly) {
-  const clangs = [process.env.BLOOD_CC, which("clang"), "/opt/homebrew/opt/llvm/bin/clang", "/usr/local/opt/llvm/bin/clang", which("clang-19"), which("clang-18")];
-  const cc = clangs.find(p => executable(p) && /wasm32/.test(output(p, ["--print-targets"])));
+  const clangs = [process.env.BLOOD_CC, which("clang"), "/opt/homebrew/opt/llvm/bin/clang", "/usr/local/opt/llvm/bin/clang", ...[23, 22, 21, 20].map(v => which(`clang-${v}`))];
+  const resolveExecutable = p => p && (p.includes("/") ? p : which(p));
+  const cc = clangs.map(resolveExecutable).find(p => executable(p)
+    && Number(output(p, ["--version"]).match(/clang version (\d+)/)?.[1]) >= 20
+    && /wasm32/.test(output(p, ["--print-targets"])));
   const rustc = which("rustc");
   const sysroot = rustc ? output(rustc, ["--print", "sysroot"]) : "";
   const host = rustc ? output(rustc, ["-vV"]).match(/^host: (.+)$/m)?.[1] : "";
   const rustLinker = sysroot && host ? join(sysroot, "lib/rustlib", host, "bin/gcc-ld/wasm-ld") : "";
-  const linker = [process.env.BLOOD_WASM_LD, which("wasm-ld"), "/opt/homebrew/opt/lld/bin/wasm-ld", rustLinker].find(executable);
-  if (!cc || !linker) throw new Error("Wasm needs LLVM Clang with the wasm32 target and wasm-ld. See index.md for installation and BLOOD_CC/BLOOD_WASM_LD.");
+  const linker = [process.env.BLOOD_WASM_LD, which("wasm-ld"), "/opt/homebrew/opt/lld/bin/wasm-ld", rustLinker].map(resolveExecutable).find(executable);
+  if (!cc || !linker) throw new Error("These Wasm examples need LLVM Clang 20+ with the wasm32 target and wasm-ld. See index.md for installation and BLOOD_CC/BLOOD_WASM_LD.");
   wasmEnv = { ...process.env, BLOOD_CC: cc, BLOOD_WASM_LD: linker };
   mkdirSync(join(root, "build"), { recursive: true });
-  writeFileSync(join(root, "build/toolchain.json"), JSON.stringify({ cc, linker }) + "\n");
+  writeFileSync(join(root, "build/toolchain.json"), JSON.stringify({ cc, linker,
+    clangVersion: output(cc, ["--version"]).split("\n")[0],
+    linkerVersion: output(linker, ["--version"]).split("\n")[0]
+  }, null, 2) + "\n");
 }
 
 mkdirSync(join(root, "build"), { recursive: true });

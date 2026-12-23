@@ -90,7 +90,9 @@ Return to the repository root with `cd ..` before using the commands below.
 
 WebAssembly, or Wasm, is compiled code that a browser can execute. These examples export small calculations rather than a terminal or a complete operating system.
 
-Compiling Wasm needs a Clang build with the `wasm32` target and the `wasm-ld` linker. A linker joins compiled pieces into the final module. Apple's system Clang may lack that target.
+For these Wasm builds, use LLVM Clang 20 or newer with the `wasm32` target and the `wasm-ld` linker. A linker joins compiled pieces into the final module. Apple's system Clang may lack that target.
+
+Blood documents Clang 16 or newer for native builds. In the Ubuntu check, Clang 18 built the first native example but rejected Blood 0.0.19's compiler output for Wasm. LLVM Clang 20 accepts that compiler output.
 
 On macOS, an LLVM installation supplies a suitable compiler:
 
@@ -100,12 +102,15 @@ export BLOOD_CC="$(brew --prefix llvm)/bin/clang"
 export BLOOD_WASM_LD="$(brew --prefix lld)/bin/wasm-ld"
 ```
 
-On a Debian or Ubuntu Linux system, install Clang and LLD through the system package manager:
+On Debian or Ubuntu, use [LLVM's installer](https://apt.llvm.org/) to install version 20. Download and inspect the script before running it:
 
 ```sh
-sudo apt-get install clang lld
-export BLOOD_CC=clang
-export BLOOD_WASM_LD=wasm-ld
+curl -fsSL https://apt.llvm.org/llvm.sh -o install-llvm.sh
+less install-llvm.sh
+sudo bash install-llvm.sh 20
+sudo apt-get install make
+export BLOOD_CC=/usr/bin/clang-20
+export BLOOD_WASM_LD=/usr/bin/wasm-ld-20
 ```
 
 Check the Clang compiler selected for browser builds:
@@ -115,7 +120,7 @@ Check the Clang compiler selected for browser builds:
 "${BLOOD_CC:-clang}" --print-targets
 ```
 
-These commands use `BLOOD_CC` when set, or `clang` otherwise. The version must be 16 or newer. The target list must include `wasm32`.
+These commands use `BLOOD_CC` when set, or `clang` otherwise. For these Wasm builds, the version must be 20 or newer. The target list must include `wasm32`.
 
 When those variables are unset, the build helper searches the PATH and common Homebrew locations. It can also use `wasm-ld` from an installed Rust toolchain. Rust is not required when a suitable standalone linker is available.
 
