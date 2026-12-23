@@ -1,0 +1,23 @@
+namespace testingdemo
+
+test "page boundaries round upward" {
+    assert page_count(0) == 0
+    assert page_count(1) == 1
+    assert page_count(25) == 1
+    assert page_count(26) == 2
+}
+
+test "generated row counts fit on their pages" (seed: u64) {
+    let rows = (seed % 10000).to_u32()
+    let pages = page_count(rows)
+    assert pages * 25 >= rows
+    if rows > 0 { assert (pages - 1) * 25 < rows }
+}
+
+test "a file service can run entirely in memory" {
+    provide { std.sys.MemFs } {
+        std.sys.write_text("rows.txt", "26")?
+        let rows = std.num.parse_u64(std.sys.Fs.read_text("rows.txt")?)?
+        assert page_count(rows.to_u32()) == 2
+    }
+}

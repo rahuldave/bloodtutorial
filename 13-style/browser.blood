@@ -1,0 +1,6 @@
+namespace idioms
+
+@export("lesson")
+pub fn browser(input: u32) -> u32 {
+    door_code(input)
+}

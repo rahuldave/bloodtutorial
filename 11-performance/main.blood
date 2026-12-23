@@ -1,0 +1,24 @@
+namespace speed
+
+pub fn sum_to(count: u32) -> u32 {
+    let total: u32 = 0
+    for i in 0..count { total += i + 1 }
+    total
+}
+
+@budget(max_heap_allocs: 0)
+priv fn checked_sum(count: u32) -> u32 {
+    sum_to(count)
+}
+
+pub fn bench_sum(mut b: std.perf.Bencher) -> u64 {
+    let total: u64 = 0
+    while b.step() {
+        total = total.wrapping_add(sum_to(100).to_u64())
+    }
+    total
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${sum_to(100)}\n")?
+}

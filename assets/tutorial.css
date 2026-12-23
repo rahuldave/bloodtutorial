@@ -1,0 +1,21 @@
+.blood-demo {
+  border: 1px solid var(--bs-border-color);
+  border-left: 4px solid var(--bs-primary);
+  border-radius: .125rem;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  background: var(--bs-tertiary-bg);
+}
+.blood-demo form { display: flex; gap: .75rem; flex-wrap: wrap; align-items: end; font-family: "DM Sans", system-ui, sans-serif; }
+.blood-demo label { display: flex; flex-direction: column; gap: .3rem; }
+.blood-demo input {
+  padding: .4rem .6rem; max-width: 12rem;
+  color: var(--bs-body-color); background: var(--bs-body-bg);
+  border: 1px solid var(--f-control-boundary, var(--bs-border-color)); border-radius: .125rem;
+}
+.blood-demo input:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+.blood-demo button { padding: .45rem .8rem; border-radius: .125rem; }
+.blood-demo output { font-size: 1.5rem; font-weight: 500; font-family: "IBM Plex Mono", monospace; }
+.blood-demo [data-status] { font-size: .85rem; color: var(--bs-secondary-color); margin-bottom: 0; }
+.blood-demo[data-state="error"] { border-left-color: var(--bs-danger); }
+.chapter-map td:first-child { white-space: nowrap; }

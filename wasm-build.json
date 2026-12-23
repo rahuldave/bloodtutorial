@@ -1,0 +1,352 @@
+{
+  "compiler": "blood 0.0.19 (#54f5e63e, store vintage #c0ae8ad1)",
+  "target": "wasm32-unknown-unknown",
+  "modules": [
+    {
+      "path": "01-first-program/demo.wasm",
+      "bytes": 2488,
+      "sha256": "5123a1f6ef1283b1b4002cbe701f2fdfde7795795b65f2023e9ff89073d716dc",
+      "sources": [
+        {
+          "path": "01-first-program/browser.blood",
+          "sha256": "a4825926b3227eed177b7ffd76312b961acf2e8c5b1977f1747a669192c44ee5"
+        },
+        {
+          "path": "01-first-program/main.blood",
+          "sha256": "e5275ce0287a08f7e9a7268a08c58ca0200f6437dbb4fc8be6ae3d16ac38bb55"
+        },
+        {
+          "path": "01-first-program/main_tests.blood",
+          "sha256": "ed25297de4dbcb82bf85ef4ec2a96b2c2cfbf1d52787a0c7ace72ffd5a46439b"
+        },
+        {
+          "path": "01-first-program/package.blood",
+          "sha256": "10769d1dd9a31ac2fb1d216c6eafe08ea749f45ff9021481621e6d2080d03f1f"
+        }
+      ]
+    },
+    {
+      "path": "02-standard-library/demo.wasm",
+      "bytes": 13640,
+      "sha256": "a8bfb2bc883a7a6670425e4e1772c5d5af0f2dfcefd446dfa39ae68138599b09",
+      "sources": [
+        {
+          "path": "02-standard-library/browser.blood",
+          "sha256": "109a7979e97edce7718583b85b0be1f862f83a879db0469f6325bf9d4f1357ca"
+        },
+        {
+          "path": "02-standard-library/main.blood",
+          "sha256": "2e6989801caf679c8841becb7594135386f10ccb6728718d875018d7a1507cc1"
+        },
+        {
+          "path": "02-standard-library/main_tests.blood",
+          "sha256": "ce853afd65571a0c54105f0891eb351fadc288aa6fd44620237e5b9488f1130c"
+        },
+        {
+          "path": "02-standard-library/package.blood",
+          "sha256": "7f98774d25f9abb3f386ebde8abdbb65d2f0e8e2769def23bb68e9bf575aee01"
+        }
+      ]
+    },
+    {
+      "path": "03-language/demo.wasm",
+      "bytes": 3511,
+      "sha256": "dfa2e9e08c6bad976ecd7bef7702b659ee8e95aea96091d5f4fc0acd8e56cef9",
+      "sources": [
+        {
+          "path": "03-language/browser.blood",
+          "sha256": "84bc72cb49437492d486e289d4eefef5b3f9305328689d06d06f135a636a6a36"
+        },
+        {
+          "path": "03-language/main.blood",
+          "sha256": "a1a4323b56b03c92c70249ad8522d0f67c1833ec0250bcd537c76338d95d768e"
+        },
+        {
+          "path": "03-language/main_tests.blood",
+          "sha256": "28bd539a88051cb97ce252e70443d30da69766e41b9216ab3567a26f85d899fd"
+        },
+        {
+          "path": "03-language/package.blood",
+          "sha256": "52a16f1c3b5453dd0c17b6615ea685f9da22059c0ad9d9579978bff64415a198"
+        }
+      ]
+    },
+    {
+      "path": "04-ownership/demo.wasm",
+      "bytes": 8407,
+      "sha256": "3b6e2bbfca13efdd1d575028efea336cf85bbdb118015688462ebe44319dee70",
+      "sources": [
+        {
+          "path": "04-ownership/browser.blood",
+          "sha256": "8efc9fe4214e17d011656eb11d7439585383ee04e6ef252f9a490a2fbd9ddf69"
+        },
+        {
+          "path": "04-ownership/main.blood",
+          "sha256": "8c5d3c6cda61ef789c2383db51d0b4ba18f8bee013c26c1a4d618111cdfe4276"
+        },
+        {
+          "path": "04-ownership/main_tests.blood",
+          "sha256": "0aeff32168923d654892a119fc3ffd4f031be153461ab6d66f13893247792de6"
+        },
+        {
+          "path": "04-ownership/package.blood",
+          "sha256": "ffbf63092aa3f7d7ad73568875a2cc69c3e7af4019482e0b7cb98d07a4398069"
+        }
+      ]
+    },
+    {
+      "path": "05-effects/demo.wasm",
+      "bytes": 3420,
+      "sha256": "5f92fcd218060e9850eb2b4d9e56d6576327322b67ebfab7ad4e20517797dc8c",
+      "sources": [
+        {
+          "path": "05-effects/browser.blood",
+          "sha256": "f7d6c6b742eae97ffa9701ed5a3cf3202cb695041b7fba7dfd598b256d973e29"
+        },
+        {
+          "path": "05-effects/main.blood",
+          "sha256": "a25a0b9febce8710156e9506515e37a7c4ce393e8933753d03a128b5361ffdb2"
+        },
+        {
+          "path": "05-effects/main_tests.blood",
+          "sha256": "8df72a6d5f02f317019135f80c856a6ea0071ad77e0ea1b6c6a2aa8129390e00"
+        },
+        {
+          "path": "05-effects/package.blood",
+          "sha256": "54b697d77aedff4f33afa620511d5f854f4b374ded39a5cc34bb7cecdddc6eaa"
+        }
+      ]
+    },
+    {
+      "path": "06-bytes/demo.wasm",
+      "bytes": 7861,
+      "sha256": "5ac13c264282bec6b1ec73da99bea1ad5957177d8c2c6ac1aa4faa4da5e39952",
+      "sources": [
+        {
+          "path": "06-bytes/browser.blood",
+          "sha256": "e2a521b1d1f968b567396cad574efaeb9e590efc72b32fb2246270579ecebc9e"
+        },
+        {
+          "path": "06-bytes/main.blood",
+          "sha256": "95926cc857e53c158769403ea613ac926ed410ca2ea70be6bbd2d1338d071b3c"
+        },
+        {
+          "path": "06-bytes/main_tests.blood",
+          "sha256": "722b43cc242f131a32817ae2f926eeff72dedff082fb4aab247cb14ff69c7005"
+        },
+        {
+          "path": "06-bytes/package.blood",
+          "sha256": "a0ffdc50a11c9db598f3c02234cf65e08c620ba8cb168f5817fac6a3c95992a5"
+        }
+      ]
+    },
+    {
+      "path": "07-packages/demo.wasm",
+      "bytes": 2499,
+      "sha256": "00d2d90d4a25925312d4b7d7bc80b7f8e4d064c62caf6963ecb5176f4a953d4b",
+      "sources": [
+        {
+          "path": "07-packages/browser.blood",
+          "sha256": "dcf7b11e0d11dd9a47a17631f6af6e8b7a246ed4cb839a2fba0f3ea59acd02b4"
+        },
+        {
+          "path": "07-packages/fare/fare.blood",
+          "sha256": "7f5c31ca954c58451f4311784f8e171d58a77fcbf3ffd02232cb29f6d50af242"
+        },
+        {
+          "path": "07-packages/fare/package.blood",
+          "sha256": "f55b41e5a718130238504b6a64419a68ea69fe5d732424627cdd6bedd520f4d8"
+        },
+        {
+          "path": "07-packages/main.blood",
+          "sha256": "bb53ffce023f205fa9810e117137a1106abe70c8883a84741e3524e07750e872"
+        },
+        {
+          "path": "07-packages/main_tests.blood",
+          "sha256": "c80efca609f96beadbfd137f0bdfe14926d0c3e289a0563ac2f29a9ce083cbd5"
+        },
+        {
+          "path": "07-packages/package.blood",
+          "sha256": "2595c1aad294628ab8ece51d96bfd64dc321e39cd14151ad639ec8bf6a709468"
+        },
+        {
+          "path": "07-packages/workspace.blood",
+          "sha256": "b26186cf7fc0ce2b84fecfdeb00241f9ff3fabb4f1c4d2dd273f1e92eeb799e2"
+        }
+      ]
+    },
+    {
+      "path": "09-testing/demo.wasm",
+      "bytes": 2495,
+      "sha256": "65a8ad799010f16eb77e71ec060fbc6813c69714acfcac9d5acc296a362e285b",
+      "sources": [
+        {
+          "path": "09-testing/browser.blood",
+          "sha256": "212a3c838a0c82c10ee3385ea8cf9c744a3e4b3bf2a3b4e2b8483cfab86517f4"
+        },
+        {
+          "path": "09-testing/main.blood",
+          "sha256": "76d1701a3719d9271277c22215ca1eda3868059cd50df1f57a2a055bd4488e9d"
+        },
+        {
+          "path": "09-testing/main_tests.blood",
+          "sha256": "4c4fc03f71af7e4c04f30d12e58ffb183bb3633fed3f3fd0667ef3d320d9367f"
+        },
+        {
+          "path": "09-testing/package.blood",
+          "sha256": "022b6f07268d10b432e84c920e68b0254552edafe2952b96c6612215bdcd869a"
+        }
+      ]
+    },
+    {
+      "path": "10-ui/demo.wasm",
+      "bytes": 3369,
+      "sha256": "58ed1511988c717fbb88806b5f63bfd64bf4482c3c580a4b5bd1c9ddb1c6fd29",
+      "sources": [
+        {
+          "path": "10-ui/browser.blood",
+          "sha256": "252a1c97c10547df7f5fae8d318991190c3834b5c1e3b8d1127e4e11c5cec8c6"
+        },
+        {
+          "path": "10-ui/main.blood",
+          "sha256": "62d3dcb711fb00b8a859b8ffb43906457cc5f3501b492bdd7d6a730d8c1a8450"
+        },
+        {
+          "path": "10-ui/main_tests.blood",
+          "sha256": "d04b230b409ced2bac16b66424bcdab553d3171106606627a983b52327f55a06"
+        },
+        {
+          "path": "10-ui/package.blood",
+          "sha256": "6ee7608e5acca18b9ed56e6357ecc283f6857a951a465cf4c33dceb090f3492b"
+        },
+        {
+          "path": "10-ui/terminal-app/main.blood",
+          "sha256": "fd55527d15d3e47b6594f9487d777f07ef9d80ec2a9b346b7f84463d435f4a7d"
+        },
+        {
+          "path": "10-ui/terminal-app/main_tests.blood",
+          "sha256": "b1dc9fa0d133fbd9f6909c178e5e1b1f1cf19b4a36b90524a75b1bdf60c3f1ad"
+        },
+        {
+          "path": "10-ui/terminal-app/package.blood",
+          "sha256": "450a2e9ebce544aca2917aeda5bd18f09ce5e368c53acbed189a6bd3938cf666"
+        }
+      ]
+    },
+    {
+      "path": "11-performance/demo.wasm",
+      "bytes": 2529,
+      "sha256": "3bf5344e7ec8824ea5858d29d74b1808093a4eb449150f537d5638ffb6372794",
+      "sources": [
+        {
+          "path": "11-performance/browser.blood",
+          "sha256": "a47eeb2393e84e6e86f9a0511d5f1eda69ab5eb1d931f384843a2ce891d249c5"
+        },
+        {
+          "path": "11-performance/main.blood",
+          "sha256": "45f08e4c96076eab0f4a3b6b2046c7a4ef8804f4a63782deb94f4f13e06d77ec"
+        },
+        {
+          "path": "11-performance/main_tests.blood",
+          "sha256": "d6a0a7cf9ef69f6d1314ba96ddbcc80c1ea7140372bba4db83761f26d8d965b3"
+        },
+        {
+          "path": "11-performance/package.blood",
+          "sha256": "14b22e72332319aca0e8f2f005805854708056d66c3f4facd606e2f8531cc467"
+        }
+      ]
+    },
+    {
+      "path": "12-ffi-wasm/demo.wasm",
+      "bytes": 2524,
+      "sha256": "3a8e11e153b065d4ebf884e2ab2bd774b3acdd099804d1f0b15ad2a6f57d907a",
+      "sources": [
+        {
+          "path": "12-ffi-wasm/browser.blood",
+          "sha256": "9decfffab845332157e5f79d309438ca939ad42e925db3ae8ba3af95a1f92284"
+        },
+        {
+          "path": "12-ffi-wasm/main.blood",
+          "sha256": "6ad76ec7ae7250f53fe4fe529431815098b459e9be6d10029c550ba5e7f1c11b"
+        },
+        {
+          "path": "12-ffi-wasm/main_tests.blood",
+          "sha256": "bfc31bc8c9caaa284bb2eb7fb83575783bfd0347302986a12b2ce23dc4719a7a"
+        },
+        {
+          "path": "12-ffi-wasm/package.blood",
+          "sha256": "9824a48d033e7d33658567a21a99ee5f9bd2f9d784cf3f49a94ba4e5a6923257"
+        }
+      ]
+    },
+    {
+      "path": "13-style/demo.wasm",
+      "bytes": 3496,
+      "sha256": "4ec826817eef64998d0a8267ade22a09fe69aeca9a0737731ad63f35dfa2e03d",
+      "sources": [
+        {
+          "path": "13-style/browser.blood",
+          "sha256": "2a9476986b02a6bd61792d8fac583f73ed1f61509fa940897bd135c89193fd3e"
+        },
+        {
+          "path": "13-style/main.blood",
+          "sha256": "cc1daf5d964ebbe8dade6d2e41e8824da8cb2065a6db12c62115c2f87dfaeb43"
+        },
+        {
+          "path": "13-style/main_tests.blood",
+          "sha256": "7e5424dbd42e057de481aa3d7052a88c05b01790d630873e63e6193e2f55cf1f"
+        },
+        {
+          "path": "13-style/package.blood",
+          "sha256": "3f7276ce82a57e173218e89beefcd271ccd6d2ddd17d60a01c4eea51b6a261ea"
+        }
+      ]
+    },
+    {
+      "path": "14-naming/demo.wasm",
+      "bytes": 9560,
+      "sha256": "c8a36fead9f65a84a1a63e2b80f27f8a9aedb3bac1c5c32820f9f7af51aa48d5",
+      "sources": [
+        {
+          "path": "14-naming/browser.blood",
+          "sha256": "58c50b112242fc46636fc9a280a58fe7e603a33856bde2196e034410dde2424a"
+        },
+        {
+          "path": "14-naming/main.blood",
+          "sha256": "aedfd17f9db2f2305dd80494ac3980c567cefd4bfc67e94c84577777e90c07ba"
+        },
+        {
+          "path": "14-naming/main_tests.blood",
+          "sha256": "f86d33310297a0f7b8f184343f7ee6bd65b73ece8dbe8c20f279b0c60c489a97"
+        },
+        {
+          "path": "14-naming/package.blood",
+          "sha256": "f3b0c68f82d422ee0e28eb6aada15c13f88dc5df3a072790c6ac528664cc2bde"
+        }
+      ]
+    },
+    {
+      "path": "15-traps/demo.wasm",
+      "bytes": 7328,
+      "sha256": "e39a876186ae1f691d9dec7a64b98b68e8fffbfe627804c29ae866054d2c91d0",
+      "sources": [
+        {
+          "path": "15-traps/browser.blood",
+          "sha256": "50d38fc20d5b8a17b45897bf7a572a07ed0941a1172f3a0c9f0b766c8b7bad25"
+        },
+        {
+          "path": "15-traps/main.blood",
+          "sha256": "bbf8a15512e68e4d7ddeb75216fa951a8366de81e02f8730c6d6a246f958cbe8"
+        },
+        {
+          "path": "15-traps/main_tests.blood",
+          "sha256": "6f367d28517e467c971c22a094670c4558ee497eebb1535766dc0f7eada805e6"
+        },
+        {
+          "path": "15-traps/package.blood",
+          "sha256": "1bc18b86cc23688899cd40628accbad82b3995a29fd6dbf2edba67d3ebc8d8c7"
+        }
+      ]
+    }
+  ]
+}

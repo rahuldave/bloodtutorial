@@ -1,0 +1,7 @@
+namespace standard
+
+test "three possible remainders" {
+    assert unique_count(0) == 0
+    assert unique_count(2) == 2
+    assert unique_count(10) == 3
+}

@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>15. Handle misses before they become traps – Blood tutorial</title><link rel="icon" href="../assets/blood.svg"><link rel="stylesheet" href="../site_libs/themes/folio/folio.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../site_libs/themes/folio/folio-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../site_libs/smalldocs.css"><link rel="stylesheet" href="../assets/tutorial.css"><meta name="smalldocs:offset" content="../"><script src="../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../site_libs/fuse/fuse.min.js"></script><script src="../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-sidebar floating nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../index.html"><span class="navbar-title">Blood tutorial</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../index.html"><span class="menu-text">Start here</span></a></li><li class="nav-item"><a class="nav-link" href="../sources.html"><span class="menu-text">Sources and coverage</span></a></li><li class="nav-item"><a class="nav-link" href="../exercises/index.html"><span class="menu-text">Exercises</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex"><button type="button" class="quarto-btn-toggle btn" aria-controls="quarto-sidebar" aria-label="Toggle sidebar navigation"><i class="bi bi-layout-text-sidebar-reverse"></i></button><nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">15. Handle misses before they become traps</a></li></ol></nav></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-sidebar has-margin"><nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="sidebar-menu-container"><ul class="list-unstyled mt-1"><li class="sidebar-item"><div class="sidebar-item-container"><a href="../index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Setup</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../01-first-program/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">1. Build your first program</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../02-standard-library/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">2. Use the standard library</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../03-language/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">3. Describe data and control flow</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../04-ownership/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">4. Borrow, change, and move values</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../05-effects/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">5. Declare services and failures</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../06-bytes/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">6. Read bytes and UTF-8 text</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../07-packages/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">7. Split a program into packages</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../08-concurrency/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">8. Run scoped tasks</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../09-testing/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">9. Test boundaries and generated inputs</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../10-ui/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">10. Separate interface state from drawing</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../11-performance/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">11. Measure before tuning</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../12-ffi-wasm/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">12. Call Blood from C and JavaScript</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../13-style/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">13. Represent valid states</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../14-naming/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">14. Read the promises in names</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="index.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="menu-text">15. Handle misses before they become traps</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../10-ui/terminal-app/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Run a terminal counter</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../exercises/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Run the chapter exercises</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../sources.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Sources and coverage</span></a></div></li></ul></div></nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item"></div><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#get-the-example" id="toc-get-the-example" class="nav-link" data-scroll-target="#get-the-example">Get the example</a></li><li><a href="#read-the-program" id="toc-read-the-program" class="nav-link" data-scroll-target="#read-the-program">Read the program</a></li><li><a href="#handle-expected-missing-data" id="toc-handle-expected-missing-data" class="nav-link" data-scroll-target="#handle-expected-missing-data">Handle expected missing data</a></li><li><a href="#distinguish-a-failure-from-a-trap" id="toc-distinguish-a-failure-from-a-trap" class="nav-link" data-scroll-target="#distinguish-a-failure-from-a-trap">Distinguish a failure from a trap</a></li><li><a href="#read-the-first-useful-diagnostic" id="toc-read-the-first-useful-diagnostic" class="nav-link" data-scroll-target="#read-the-first-useful-diagnostic">Read the first useful diagnostic</a></li><li><a href="#avoid-assumptions-from-other-languages" id="toc-avoid-assumptions-from-other-languages" class="nav-link" data-scroll-target="#avoid-assumptions-from-other-languages">Avoid assumptions from other languages</a></li><li><a href="#compare-with-rust" id="toc-compare-with-rust" class="nav-link" data-scroll-target="#compare-with-rust">Compare with Rust</a></li><li><a href="#change-the-example" id="toc-change-the-example" class="nav-link" data-scroll-target="#change-the-example">Change the example</a></li><li><a href="#run-the-compiled-browser-example" id="toc-run-the-compiled-browser-example" class="nav-link" data-scroll-target="#run-the-compiled-browser-example">Run the compiled browser example</a></li><li><a href="#compile-and-run-on-your-computer" id="toc-compile-and-run-on-your-computer" class="nav-link" data-scroll-target="#compile-and-run-on-your-computer">Compile and run on your computer</a></li><li><a href="#read-the-tests" id="toc-read-the-tests" class="nav-link" data-scroll-target="#read-the-tests">Read the tests</a></li><li><a href="#read-the-guide-source" id="toc-read-the-guide-source" class="nav-link" data-scroll-target="#read-the-guide-source">Read the guide source</a></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">15. Handle misses before they become traps</h1></div><div class="quarto-title-meta"></div></header><p>Read a value by index and handle an index that is missing. Learn which problems should become a typed failure and which stop the program.</p>
+<section id="get-the-example" class="level2">
+<h2 class="anchored" data-anchor-id="get-the-example">Get the example</h2>
+<p>After <a href="../index.html#get-the-examples">cloning the repository</a>, open <code>15-traps/</code>. Each chapter is a separate program. Read <a href="main.blood">the full source</a>, <a href="main_tests.blood">its tests</a>, and <a href="package.blood">its manifest</a>.</p>
+</section>
+<section id="read-the-program" class="level2">
+<h2 class="anchored" data-anchor-id="read-the-program">Read the program</h2>
+<!-- BEGIN SOURCE: main.blood -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace recovery
+
+pub fn safe_lookup(index: u32) -&gt; u32 {
+    let values: Vec&lt;u32&gt; = [10, 20, 30]
+    values.get(index.to_u64()) ?? 999
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;${safe_lookup(3)}\n&quot;)?
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<!-- END SOURCE: main.blood -->
+</section>
+<section id="handle-expected-missing-data" class="level2">
+<h2 class="anchored" data-anchor-id="handle-expected-missing-data">Handle expected missing data</h2>
+<p>The vector contains three values. An index of three is outside it because indexing starts at zero.</p>
+<p>The call <code>get</code> reports <code>NotFound</code> rather than trapping. The fallback operator turns that expected miss into 999.</p>
+<p>The sentinel 999 is a teaching choice. In an application, return a meaningful optional value or failure when a missing value must stay distinct from ordinary data.</p>
+</section>
+<section id="distinguish-a-failure-from-a-trap" class="level2">
+<h2 class="anchored" data-anchor-id="distinguish-a-failure-from-a-trap">Distinguish a failure from a trap</h2>
+<p>A failure is part of a function’s declared behavior, so a caller can handle or pass it on. A trap stops execution when an operation violates a required rule.</p>
+<p>Checked integer overflow, invalid indexing, division by zero, and broken function contracts can trap. Structured cleanup with <code>defer</code> does not run after a trap.</p>
+<p>A native built program exits with status 101 on a trap. An uncaught failure exits with status one. The test runner may report a native trap as a failed test with a different overall exit status.</p>
+</section>
+<section id="read-the-first-useful-diagnostic" class="level2">
+<h2 class="anchored" data-anchor-id="read-the-first-useful-diagnostic">Read the first useful diagnostic</h2>
+<p>A diagnostic is the compiler’s report about a problem. Start with the first error that explains the code, because later reports may follow from it.</p>
+<p>An untyped integer needs a type cue. A use after a move needs a new ownership decision. A missing service needs a declared requirement or a provider at a root.</p>
+<p>For machine-readable output, run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode sh">blood --json check</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run commands from a package or workspace folder. Outside one, commands such as <code>check</code> refuse the request.</p>
+</section>
+<section id="avoid-assumptions-from-other-languages" class="level2">
+<h2 class="anchored" data-anchor-id="avoid-assumptions-from-other-languages">Avoid assumptions from other languages</h2>
+<p>Blood has no <code>Vec.iter()</code> or <code>Map.iter()</code>. Use the collection methods and loops that its guide names.</p>
+<p>A slice assigned to an owned <code>str</code> may copy. Keep a <code>view str</code> annotation when the value should borrow text.</p>
+<p>Read parameters cannot be moved out of. An indexed element also cannot be moved out directly. Choose a borrowing lookup, replacement, or an explicit clone.</p>
+</section>
+<section id="compare-with-rust" class="level2">
+<h2 class="anchored" data-anchor-id="compare-with-rust">Compare with Rust</h2>
+<p>Rust’s ordinary indexed vector access can also stop on a missing index. In Blood, <code>get</code> is a failing lookup that clones on success. The similar method name does not imply identical behavior.</p>
+</section>
+<section id="change-the-example" class="level2">
+<h2 class="anchored" data-anchor-id="change-the-example">Change the example</h2>
+<p>Replace <code>get(index) ?? 999</code> with indexing in a temporary copy of the program. Run an out-of-range case, inspect the trap, and restore the handled lookup before continuing.</p>
+</section>
+<section id="run-the-compiled-browser-example" class="level2">
+<h2 class="anchored" data-anchor-id="run-the-compiled-browser-example">Run the compiled browser example</h2>
+<p>Select index two, then index three. The first returns thirty. The second follows the fallback path.</p>
+<div class="blood-demo" data-wasm="demo.wasm">
+<form>
+<label for="lesson-input">Index into [10, 20, 30]<input id="lesson-input" name="input" type="number" min="0" max="10" step="1" value="3" required></label>
+<button type="submit" class="btn btn-primary">Run Blood</button>
+</form>
+<p>Value, or 999 for a missing index: <output aria-live="polite">Loading compiled Blood...</output></p>
+<p data-status>Loading demo.wasm.</p>
+</div>
+<script type="module" src="../assets/playground.js"></script>
+<p><a href="demo.wasm">Download the compiled Wasm</a>. The controls pass the input to Blood. JavaScript only loads the module and displays its result.</p>
+<p>Rebuild this module from the repository root:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode sh">node tools/build.mjs --only <span class="dv">15</span>-traps</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The command uses Blood’s <code>build recovery --target wasm32-unknown-unknown --emit cdylib</code> operation. See <a href="../index.html#rebuild-the-browser-examples">the setup page</a> for compiler and linker requirements.</p>
+</section>
+<section id="compile-and-run-on-your-computer" class="level2">
+<h2 class="anchored" data-anchor-id="compile-and-run-on-your-computer">Compile and run on your computer</h2>
+<p>Use Blood 0.0.19 and Clang 16 or newer. The supported host systems and installation steps are on <a href="../index.html#install-the-tools">the setup page</a>.</p>
+<p>From the repository root, run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode sh"><span class="bu">cd</span> <span class="dv">15</span>-traps
+blood <span class="bu">test</span>
+blood check
+blood lint
+blood build recovery.main -o .blood/demo
+./.blood/demo</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The built executable prints:</p>
+<!-- BEGIN SOURCE: native-output.txt -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode text code-with-copy"><code class="sourceCode text">999</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<!-- END SOURCE: native-output.txt -->
+<p>Use <code>blood run</code> in this folder to build and run in one command. After editing, run the tests before rebuilding.</p>
+</section>
+<section id="read-the-tests" class="level2">
+<h2 class="anchored" data-anchor-id="read-the-tests">Read the tests</h2>
+<!-- BEGIN SOURCE: main_tests.blood -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace recovery
+
+test &quot;an out-of-range lookup is a handled failure&quot; {
+    assert safe_lookup(0) == 10
+    assert safe_lookup(2) == 30
+    assert safe_lookup(3) == 999
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<!-- END SOURCE: main_tests.blood -->
+</section>
+<section id="read-the-guide-source" class="level2">
+<h2 class="anchored" data-anchor-id="read-the-guide-source">Read the guide source</h2>
+<p>This chapter uses <code>blood guide traps</code>. <a href="../sources/guides/traps.txt">Read the captured guide</a> for the remaining operations and current limits.</p>
+<p><a href="../14-naming/index.html">Previous: Read the promises in names</a></p>
+<p><a href="../index.html#choose-a-chapter">Return to the chapter map</a></p>
+</section>
+<nav class="page-navigation"><div class="nav-page nav-page-previous"><a href="../14-naming/index.html" class="pagination-link"><i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">14. Read the promises in names</span></a></div><div class="nav-page nav-page-next"><a href="../10-ui/terminal-app/index.html" class="pagination-link"><span class="nav-page-text">Run a terminal counter</span> <i class="bi bi-arrow-right-short"></i></a></div></nav></main></div><footer class="footer"><div class="nav-footer"><div class="nav-footer-left">Blood 0.0.19</div><div class="nav-footer-center"></div><div class="nav-footer-right">Built with Smalldocs</div></div></footer></body></html>

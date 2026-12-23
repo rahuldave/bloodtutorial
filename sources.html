@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>Sources and coverage – Blood tutorial</title><link rel="icon" href="assets/blood.svg"><link rel="stylesheet" href="site_libs/themes/folio/folio.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="site_libs/themes/folio/folio-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="site_libs/smalldocs.css"><link rel="stylesheet" href="assets/tutorial.css"><meta name="smalldocs:offset" content="./"><script src="site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="site_libs/fuse/fuse.min.js"></script><script src="site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-sidebar floating nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="index.html"><span class="navbar-title">Blood tutorial</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="index.html"><span class="menu-text">Start here</span></a></li><li class="nav-item"><a class="nav-link active" href="sources.html" aria-current="page"><span class="menu-text">Sources and coverage</span></a></li><li class="nav-item"><a class="nav-link" href="exercises/index.html"><span class="menu-text">Exercises</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex"><button type="button" class="quarto-btn-toggle btn" aria-controls="quarto-sidebar" aria-label="Toggle sidebar navigation"><i class="bi bi-layout-text-sidebar-reverse"></i></button><nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="sources.html">Sources and coverage</a></li></ol></nav></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-sidebar has-margin"><nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="sidebar-menu-container"><ul class="list-unstyled mt-1"><li class="sidebar-item"><div class="sidebar-item-container"><a href="index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Setup</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="01-first-program/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">1. Build your first program</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="02-standard-library/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">2. Use the standard library</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="03-language/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">3. Describe data and control flow</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="04-ownership/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">4. Borrow, change, and move values</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="05-effects/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">5. Declare services and failures</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="06-bytes/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">6. Read bytes and UTF-8 text</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="07-packages/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">7. Split a program into packages</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="08-concurrency/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">8. Run scoped tasks</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="09-testing/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">9. Test boundaries and generated inputs</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="10-ui/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">10. Separate interface state from drawing</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="11-performance/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">11. Measure before tuning</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="12-ffi-wasm/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">12. Call Blood from C and JavaScript</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="13-style/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">13. Represent valid states</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="14-naming/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">14. Read the promises in names</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="15-traps/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">15. Handle misses before they become traps</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="10-ui/terminal-app/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Run a terminal counter</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="exercises/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Run the chapter exercises</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="sources.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="menu-text">Sources and coverage</span></a></div></li></ul></div></nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item"></div><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#match-a-guide-to-a-chapter" id="toc-match-a-guide-to-a-chapter" class="nav-link" data-scroll-target="#match-a-guide-to-a-chapter">Match a guide to a chapter</a></li><li><a href="#record-the-versions" id="toc-record-the-versions" class="nav-link" data-scroll-target="#record-the-versions">Record the versions</a></li><li><a href="#keep-the-limits-visible" id="toc-keep-the-limits-visible" class="nav-link" data-scroll-target="#keep-the-limits-visible">Keep the limits visible</a></li><li><a href="#credit-the-writing-sources" id="toc-credit-the-writing-sources" class="nav-link" data-scroll-target="#credit-the-writing-sources">Credit the writing sources</a></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">Sources and coverage</h1></div><div class="quarto-title-meta"></div></header><p>The tutorial was built from every topic returned by <code>blood guide list</code> in Blood 0.0.19. The captured <a href="sources/guides/list.txt">topic list</a> and guide files keep the source available beside the examples.</p>
+<section id="match-a-guide-to-a-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="match-a-guide-to-a-chapter">Match a guide to a chapter</h2>
+<div class="sd-table">
+<table class="caption-top table">
+<thead>
+<tr>
+<th>Chapter</th>
+<th>Guide topic</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01-first-program/index.html">1. Build your first program</a></td>
+<td><code>overview</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+<tr>
+<td><a href="02-standard-library/index.html">2. Use the standard library</a></td>
+<td><code>std</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+<tr>
+<td><a href="03-language/index.html">3. Describe data and control flow</a></td>
+<td><code>language</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+<tr>
+<td><a href="04-ownership/index.html">4. Borrow, change, and move values</a></td>
+<td><code>ownership</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+<tr>
+<td><a href="05-effects/index.html">5. Declare services and failures</a></td>
+<td><code>effects</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+<tr>
+<td><a href="06-bytes/index.html">6. Read bytes and UTF-8 text</a></td>
+<td><code>bytes</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+<tr>
+<td><a href="07-packages/index.html">7. Split a program into packages</a></td>
+<td><code>packages</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+<tr>
+<td><a href="08-concurrency/index.html">8. Run scoped tasks</a></td>
+<td><code>concurrency</code></td>
+<td>Native scoped tasks</td>
+</tr>
+<tr>
+<td><a href="09-testing/index.html">9. Test boundaries and generated inputs</a></td>
+<td><code>testing</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+<tr>
+<td><a href="10-ui/index.html">10. Separate interface state from drawing</a></td>
+<td><code>ui</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+<tr>
+<td><a href="11-performance/index.html">11. Measure before tuning</a></td>
+<td><code>perf</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+<tr>
+<td><a href="12-ffi-wasm/index.html">12. Call Blood from C and JavaScript</a></td>
+<td><code>ffi</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+<tr>
+<td><a href="13-style/index.html">13. Represent valid states</a></td>
+<td><code>style</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+<tr>
+<td><a href="14-naming/index.html">14. Read the promises in names</a></td>
+<td><code>naming</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+<tr>
+<td><a href="15-traps/index.html">15. Handle misses before they become traps</a></td>
+<td><code>traps</code></td>
+<td>Blood source and compiled Wasm</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <a href="10-ui/terminal-app/index.html">terminal counter app</a> extends the interface chapter with a native stdin/stdout example. Standard input and standard output are the streams a shell connects to a program.</p>
+<p>Each chapter explains a working example rather than reproducing every API in its guide. Its source link leads to the full captured topic, including advanced operations and limits.</p>
+</section>
+<section id="record-the-versions" class="level2">
+<h2 class="anchored" data-anchor-id="record-the-versions">Record the versions</h2>
+<p>The compiler version is recorded in <a href="sources/compiler-version.txt">compiler-version.txt</a>. The browser build record is <a href="wasm-build.json">wasm-build.json</a>.</p>
+<p>The source is <a href="https://github.com/anomalyco/blood">anomalyco/blood</a>, and the tested release is <a href="https://github.com/anomalyco/blood/releases/tag/v0.0.19">v0.0.19</a>. The captured guides are distributed with Blood’s <a href="sources/LICENSE.blood">MIT licence</a>.</p>
+<p>Smalldocs 0.5.13 renders the pages. Its configuration copies each module at the same relative location that the chapter’s browser panel requests.</p>
+<p>These examples were tested on macOS 15.2 with Apple Silicon. Linux commands are included where the compiler’s guide specifies that host, but were not executed on a Linux machine during this build.</p>
+</section>
+<section id="keep-the-limits-visible" class="level2">
+<h2 class="anchored" data-anchor-id="keep-the-limits-visible">Keep the limits visible</h2>
+<p>Blood is early pre-alpha. Its syntax, APIs, and cache format can change before version 1.0. Use the pinned compiler for these examples.</p>
+<p>The tutorial does not use Blood’s cryptography or TLS. The upstream guide describes those packages as unaudited.</p>
+<p>Browser examples use the target <code>wasm32-unknown-unknown</code> and have no host imports. Native threads and terminal input run as native examples. The browser counter shares the update logic but uses HTML controls rather than Blood’s native renderer.</p>
+</section>
+<section id="credit-the-writing-sources" class="level2">
+<h2 class="anchored" data-anchor-id="credit-the-writing-sources">Credit the writing sources</h2>
+<p>The prose follows <a href="https://github.com/rahuldave/nossaifd">rahuldave/nossaifd</a>. That guide draws on Rosalind Reid’s “Communicating Your Work”, Shreya Shankar’s writing advice, and Oskar Austegard’s declaude skill.</p>
+<p>Rosalind Reid’s advice informs the explanations and their order. The nossaifd guide gives the original writing sources and credits. Its checker and an independent prose review were used on the tutorial pages.</p>
+</section>
+<nav class="page-navigation"><div class="nav-page nav-page-previous"><a href="exercises/index.html" class="pagination-link"><i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Run the chapter exercises</span></a></div><div class="nav-page nav-page-next"></div></nav></main></div><footer class="footer"><div class="nav-footer"><div class="nav-footer-left">Blood 0.0.19</div><div class="nav-footer-center"></div><div class="nav-footer-right">Built with Smalldocs</div></div></footer></body></html>

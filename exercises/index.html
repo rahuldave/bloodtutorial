@@ -1,0 +1,693 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="generator" content="smalldocs-0.5.13"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><title>Run the chapter exercises – Blood tutorial</title><link rel="icon" href="../assets/blood.svg"><link rel="stylesheet" href="../site_libs/themes/folio/folio.css" data-mode="light" class="quarto-color-scheme" id="quarto-bootstrap-light" media="not all and (prefers-color-scheme: dark)"><link rel="stylesheet" href="../site_libs/themes/folio/folio-dark.css" data-mode="dark" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap-dark" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../site_libs/bootstrap-icons/bootstrap-icons.min.css"><link rel="stylesheet" href="../site_libs/smalldocs.css"><link rel="stylesheet" href="../assets/tutorial.css"><meta name="smalldocs:offset" content="../"><script src="../site_libs/bootstrap/bootstrap.bundle.min.js"></script><script src="../site_libs/fuse/fuse.min.js"></script><script src="../site_libs/smalldocs.js" defer></script><script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('smalldocs-scheme')}catch(e){}var alt=s?s==='alternate':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var ls=document.querySelectorAll('link.quarto-color-scheme');if(alt)d.dataset.scheme='alternate';if(s)ls.forEach(function(l){var on=l.classList.contains('quarto-color-alternate')===alt;if(on)l.setAttribute('blocking','render');l.media=on?'all':'not all'});var on=ls[alt?1:0];if(on&&on.dataset.mode==='dark')d.classList.add('quarto-dark')})();</script></head><body class="nav-sidebar floating nav-fixed"><header id="quarto-header" class="headroom sticky-top"><nav class="navbar navbar-expand-lg sd-navbar-default"><div class="navbar-container container-fluid"><div class="navbar-brand-container mx-auto"><a class="navbar-brand" href="../index.html"><span class="navbar-title">Blood tutorial</span></a></div><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarCollapse"><ul class="navbar-nav navbar-nav-scroll me-auto"><li class="nav-item"><a class="nav-link" href="../index.html"><span class="menu-text">Start here</span></a></li><li class="nav-item"><a class="nav-link" href="../sources.html"><span class="menu-text">Sources and coverage</span></a></li><li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page"><span class="menu-text">Exercises</span></a></li></ul><ul class="navbar-nav navbar-nav-scroll ms-auto"><li class="nav-item compact"><a class="quarto-color-scheme-toggle nav-link" href="" title="Toggle dark mode" onclick="window.smalldocsToggleScheme(); return false;"><i class="bi"></i></a></li></ul><div class="quarto-navbar-tools"><div class="smalldocs-search" id="quarto-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search" autocomplete="off"><div class="smalldocs-search-results dropdown-menu"></div></div></div></div></div></nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex"><button type="button" class="quarto-btn-toggle btn" aria-controls="quarto-sidebar" aria-label="Toggle sidebar navigation"><i class="bi bi-layout-text-sidebar-reverse"></i></button><nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Run the chapter exercises</a></li></ol></nav></div></nav></header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article has-sidebar has-margin"><nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="sidebar-menu-container"><ul class="list-unstyled mt-1"><li class="sidebar-item"><div class="sidebar-item-container"><a href="../index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Setup</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../01-first-program/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">1. Build your first program</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../02-standard-library/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">2. Use the standard library</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../03-language/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">3. Describe data and control flow</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../04-ownership/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">4. Borrow, change, and move values</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../05-effects/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">5. Declare services and failures</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../06-bytes/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">6. Read bytes and UTF-8 text</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../07-packages/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">7. Split a program into packages</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../08-concurrency/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">8. Run scoped tasks</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../09-testing/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">9. Test boundaries and generated inputs</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../10-ui/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">10. Separate interface state from drawing</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../11-performance/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">11. Measure before tuning</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../12-ffi-wasm/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">12. Call Blood from C and JavaScript</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../13-style/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">13. Represent valid states</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../14-naming/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">14. Read the promises in names</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../15-traps/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">15. Handle misses before they become traps</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../10-ui/terminal-app/index.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Run a terminal counter</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="index.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="menu-text">Run the chapter exercises</span></a></div></li><li class="sidebar-item"><div class="sidebar-item-container"><a href="../sources.html" class="sidebar-item-text sidebar-link"><span class="menu-text">Sources and coverage</span></a></div></li></ul></div></nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item"></div><div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2><ul><li><a href="#get-and-check-every-exercise" id="toc-get-and-check-every-exercise" class="nav-link" data-scroll-target="#get-and-check-every-exercise">Get and check every exercise</a></li><li><a href="#run-one-working-solution" id="toc-run-one-working-solution" class="nav-link" data-scroll-target="#run-one-working-solution">Run one working solution</a></li><li><a href="#check-the-deliberate-mistakes" id="toc-check-the-deliberate-mistakes" class="nav-link" data-scroll-target="#check-the-deliberate-mistakes">Check the deliberate mistakes</a></li><li><a href="#read-the-solutions" id="toc-read-the-solutions" class="nav-link" data-scroll-target="#read-the-solutions">Read the solutions</a><ul><li><a href="#first-program" id="toc-first-program" class="nav-link" data-scroll-target="#first-program">01-first-program</a></li><li><a href="#standard-library" id="toc-standard-library" class="nav-link" data-scroll-target="#standard-library">02-standard-library</a></li><li><a href="#language" id="toc-language" class="nav-link" data-scroll-target="#language">03-language</a></li><li><a href="#ownership" id="toc-ownership" class="nav-link" data-scroll-target="#ownership">04-ownership</a></li><li><a href="#effects" id="toc-effects" class="nav-link" data-scroll-target="#effects">05-effects</a></li><li><a href="#bytes" id="toc-bytes" class="nav-link" data-scroll-target="#bytes">06-bytes</a></li><li><a href="#packages" id="toc-packages" class="nav-link" data-scroll-target="#packages">07-packages</a></li><li><a href="#concurrency" id="toc-concurrency" class="nav-link" data-scroll-target="#concurrency">08-concurrency</a></li><li><a href="#testing" id="toc-testing" class="nav-link" data-scroll-target="#testing">09-testing</a></li><li><a href="#ui" id="toc-ui" class="nav-link" data-scroll-target="#ui">10-ui</a></li><li><a href="#performance" id="toc-performance" class="nav-link" data-scroll-target="#performance">11-performance</a></li><li><a href="#ffi-wasm" id="toc-ffi-wasm" class="nav-link" data-scroll-target="#ffi-wasm">12-ffi-wasm</a></li><li><a href="#style" id="toc-style" class="nav-link" data-scroll-target="#style">13-style</a></li><li><a href="#naming" id="toc-naming" class="nav-link" data-scroll-target="#naming">14-naming</a></li><li><a href="#traps" id="toc-traps" class="nav-link" data-scroll-target="#traps">15-traps</a></li><li><a href="#uiterminal-app" id="toc-uiterminal-app" class="nav-link" data-scroll-target="#uiterminal-app">10-ui/terminal-app</a></li></ul></li></ul></nav></div><main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title"><h1 class="title">Run the chapter exercises</h1></div><div class="quarto-title-meta"></div></header><p>Each chapter ends with a change to try. The folders here contain working solutions or deliberate mistakes that the test command checks. Each exercise has its own package.</p>
+<section id="get-and-check-every-exercise" class="level2">
+<h2 class="anchored" data-anchor-id="get-and-check-every-exercise">Get and check every exercise</h2>
+<p>Clone <a href="https://github.com/rahuldave/bloodtutorial">bloodtutorial</a>, install the tools from <a href="../index.html#install-the-tools">Setup</a>, and run from the repository root:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode sh">make <span class="bu">test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>make test</code> checks, lints, builds, and runs every working example and exercise. Its exercise runner is <code>tools/test-exercises.mjs</code>. The main test pass uses Blood’s native test engine. The checks disable Blood’s cache of test results, so each test runs again. They also check the deliberate mistakes listed below.</p>
+<p>To check the rendered browser controls too, install the browser test tools once:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode sh">npm ci
+npx playwright install chromium
+make verify</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>On Linux, <code>npx playwright install --with-deps chromium</code> also installs the browser’s system dependencies. On a Mac, the checker can use Google Chrome if it is installed. Its temporary browser and HTTP server close after the check, including when a check fails.</p>
+<p>Read the <a href="https://github.com/rahuldave/bloodtutorial/actions/workflows/verify.yml">Linux verification runs</a> for the same command on Ubuntu. The local JSON reports are <code>build/exercise-results.json</code> and <code>build/browser-results.json</code>.</p>
+</section>
+<section id="run-one-working-solution" class="level2">
+<h2 class="anchored" data-anchor-id="run-one-working-solution">Run one working solution</h2>
+<p>For example, open the first exercise from the repository root:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode sh"><span class="bu">cd</span> exercises/01-first-program
+blood <span class="bu">test</span> --engine native
+blood check
+blood lint
+blood run</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The program prints <code>18</code>. Use the same commands inside the other working exercise folders. The deliberate mistakes have separate instructions below.</p>
+<div class="sd-table">
+<table class="caption-top table">
+<thead>
+<tr>
+<th>Exercise folder</th>
+<th>Change and expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01-first-program</code></td>
+<td>Three seats per guest; six guests need eighteen</td>
+</tr>
+<tr>
+<td><code>02-standard-library</code></td>
+<td>Three remainders after ten inserts</td>
+</tr>
+<tr>
+<td><code>03-language</code></td>
+<td>Triangle areas round down; base three and height three give four</td>
+</tr>
+<tr>
+<td><code>04-ownership</code></td>
+<td>A live view prevents changing its vector</td>
+</tr>
+<tr>
+<td><code>05-effects</code></td>
+<td>A room with capacity four rejects a request for five</td>
+</tr>
+<tr>
+<td><code>06-bytes</code></td>
+<td>Big-endian encoding of 513 starts with zero</td>
+</tr>
+<tr>
+<td><code>07-packages</code></td>
+<td>Ten tickets cost sixty in the library and sixty-three after the app fee</td>
+</tr>
+<tr>
+<td><code>08-concurrency</code></td>
+<td>Three batches give 165; a failed child reaches the parent’s catch</td>
+</tr>
+<tr>
+<td><code>09-testing</code></td>
+<td>The incorrect formula fails at one row</td>
+</tr>
+<tr>
+<td><code>10-ui</code></td>
+<td>Decrement stops at zero</td>
+</tr>
+<tr>
+<td><code>11-performance</code></td>
+<td>A formula sums one through <code>count</code>, matches the tested answers, and uses zero heap allocations</td>
+</tr>
+<tr>
+<td><code>12-ffi-wasm</code></td>
+<td><code>value * 4 + 2</code> returns thirty for seven through Blood, C, and Wasm</td>
+</tr>
+<tr>
+<td><code>13-style</code></td>
+<td>An open door refuses a lock message</td>
+</tr>
+<tr>
+<td><code>14-naming</code></td>
+<td>Full vectors show both removal orders for all four valid indices</td>
+</tr>
+<tr>
+<td><code>15-traps</code></td>
+<td>Invalid indexing stops the executable with status 101</td>
+</tr>
+<tr>
+<td><code>10-ui/terminal-app</code></td>
+<td>Set accepts numbers and preserves the count on malformed or oversized input</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>make test</code> also checks the C caller and compiled Wasm in <code>12-ffi-wasm</code>. In other exercises, it checks task failures, terminal input, generated inputs, and performance commands.</p>
+</section>
+<section id="check-the-deliberate-mistakes" class="level2">
+<h2 class="anchored" data-anchor-id="check-the-deliberate-mistakes">Check the deliberate mistakes</h2>
+<p>The <code>04-ownership</code> exercise must fail to compile. The <code>09-testing</code> exercise must fail its boundary test. The <code>15-traps</code> exercise must build, then stop with exit status 101. <code>make test</code> checks those outcomes so that an unrelated error cannot count as success.</p>
+<p>Run each command from the repository root in its own subshell. Parentheses keep your shell in the repository root afterward.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode sh"><span class="op">(</span><span class="bu">cd</span> exercises/04-ownership <span class="op">&amp;&amp;</span> blood check<span class="op">)</span>
+<span class="bu">echo</span> <span class="va">$?</span>
+<span class="op">(</span><span class="bu">cd</span> exercises/09-testing <span class="op">&amp;&amp;</span> blood <span class="bu">test</span> -k <span class="st">&#x27;page boundaries&#x27;</span> --engine native<span class="op">)</span>
+<span class="bu">echo</span> <span class="va">$?</span>
+<span class="op">(</span><span class="bu">cd</span> exercises/15-traps <span class="op">&amp;&amp;</span> blood build recovery.main -o .blood/trap <span class="op">&amp;&amp;</span> ./.blood/trap<span class="op">)</span>
+<span class="bu">echo</span> <span class="va">$?</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each <code>echo $?</code> prints the previous command’s exit status. The first two commands return status one. The last returns status 101. <code>make test</code> expects those failures and checks the diagnostic as well. Keep the mistakes in their exercise folders so that the main examples remain usable.</p>
+</section>
+<section id="read-the-solutions" class="level2">
+<h2 class="anchored" data-anchor-id="read-the-solutions">Read the solutions</h2>
+<p>The following source blocks come from the files that the checks use. The runner builds exercises in <code>build/exercises/</code>, which keeps generated files out of the source folders.</p>
+<!-- BEGIN SOLUTIONS -->
+<section id="first-program" class="level3">
+<h3 class="anchored" data-anchor-id="first-program">01-first-program</h3>
+<p><a href="01-first-program/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace intro
+
+pub fn seats(guests: u32) -&gt; u32 {
+    guests * 3
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;${seats(6)}\n&quot;)?
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="01-first-program/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace intro
+
+test &quot;three seats per guest&quot; {
+    assert seats(0) == 0
+    assert seats(6) == 18
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="standard-library" class="level3">
+<h3 class="anchored" data-anchor-id="standard-library">02-standard-library</h3>
+<p><a href="02-standard-library/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace standard
+
+pub fn unique_count(count: u32) -&gt; u32 {
+    let seen: Set&lt;u32&gt; = Set.new()
+    for i in 0..count {
+        let _ = seen.insert(i % 3)
+    }
+    seen.len().to_u32()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;${unique_count(10)}\n&quot;)?
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="02-standard-library/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace standard
+
+test &quot;three possible remainders&quot; {
+    assert unique_count(0) == 0
+    assert unique_count(2) == 2
+    assert unique_count(10) == 3
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="language" class="level3">
+<h3 class="anchored" data-anchor-id="language">03-language</h3>
+<p><a href="03-language/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace syntax
+
+@derive(Copy)
+pub enum Shape {
+    Square(u32)
+    Triangle { pub base: u32, pub height: u32 }
+    Rectangle { pub width: u32, pub height: u32 }
+}
+
+pub fn area(shape: Shape) -&gt; u32 {
+    match shape {
+        .Square(side) =&gt; side * side,
+        .Triangle { base, height } =&gt; triangle_area_rounded_down(base, height),
+        .Rectangle { width, height } =&gt; width * height,
+    }
+}
+
+pub fn shape_area(size: u32) -&gt; u32 {
+    let shape: Shape = if size % 2 == 0 {
+        .Square(size)
+    } else {
+        .Rectangle { width: size, height: 3 }
+    }
+    area(shape)
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;${shape_area(5)}\n&quot;)?
+}
+
+pub fn triangle_area_rounded_down(base: u32, height: u32) -&gt; u32 {
+    base * height / 2
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="03-language/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace syntax
+
+test &quot;triangle areas round downward&quot; {
+    assert area(.Triangle { base: 4, height: 3 }) == 6
+    assert area(.Triangle { base: 3, height: 3 }) == 4
+    assert area(.Triangle { base: 0, height: 3 }) == 0
+    assert area(.Square(4)) == 16
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="ownership" class="level3">
+<h3 class="anchored" data-anchor-id="ownership">04-ownership</h3>
+<p><a href="04-ownership/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace loans
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let values: Vec&lt;u32&gt; = [1, 2]
+    let snapshot = values.view_of()
+    values.push(3)
+    std.sys.Stdio.write_out(&quot;${snapshot.len()}\n&quot;)?
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="effects" class="level3">
+<h3 class="anchored" data-anchor-id="effects">05-effects</h3>
+<p><a href="05-effects/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace failures
+
+@derive(Copy)
+pub struct TooMany { pub requested: u32 }
+
+pub service Capacity {
+    fn maximum() -&gt; u32
+}
+
+pub layer Standard: Capacity {
+    fn maximum() -&gt; u32 { 12 }
+}
+
+pub fn checked_seats(guests: u32) -&gt; u32 needs { Capacity } fails { TooMany } {
+    if guests &gt; Capacity.maximum() {
+        fail TooMany { requested: guests }
+    }
+    guests * 2
+}
+
+pub fn safe_seats(guests: u32) -&gt; u32 {
+    provide { Standard } {
+        checked_seats(guests) ?? 24
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;${safe_seats(15)}\n&quot;)?
+}
+
+pub layer SmallRoom: Capacity {
+    fn maximum() -&gt; u32 { 4 }
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="05-effects/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace failures
+
+test &quot;a small room reports the rejected request&quot; {
+    provide { SmallRoom } {
+        assert checked_seats(4)? == 8
+        let requested = try { checked_seats(5)? } catch { TooMany { requested } =&gt; requested }
+        assert requested == 5
+    }
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="bytes" class="level3">
+<h3 class="anchored" data-anchor-id="bytes">06-bytes</h3>
+<p><a href="06-bytes/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace binary
+
+pub fn first_byte(value: u32) -&gt; u32 {
+    let bytes = std.bytes.Bytes.new()
+    bytes.push_u32_be(value)
+    bytes.view_of()[0].to_u32()
+}
+
+priv fn round_trip(value: u32) -&gt; u32 {
+    let bytes = std.bytes.Bytes.new()
+    bytes.push_u32_be(value)
+    let reader = std.bytes.Reader.new(bytes)
+    reader.u32_be() ?? 0
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;${first_byte(513)}\n&quot;)?
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="06-bytes/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace binary
+
+test &quot;big endian puts the highest byte first&quot; {
+    assert first_byte(513) == 0
+    assert first_byte(0x01020304) == 1
+    assert round_trip(513) == 513
+    assert round_trip(65535) == 65535
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="packages" class="level3">
+<h3 class="anchored" data-anchor-id="packages">07-packages</h3>
+<p><a href="07-packages/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace packagesdemo
+
+pub fn total_price(tickets: u32) -&gt; u32 {
+    fare.subtotal(tickets) + 3
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;${total_price(3)}\n&quot;)?
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="07-packages/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace packagesdemo
+
+test &quot;the library discount and app fee stay separate&quot; {
+    assert total_price(0) == 3
+    assert total_price(3) == 24
+    assert total_price(9) == 66
+    assert total_price(10) == 63
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="07-packages/fare/fare.blood">fare/fare.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace fare
+
+pub fn subtotal(tickets: u32) -&gt; u32 {
+    tickets * (if tickets &gt;= 10 { 6 } else { 7 })
+}
+
+test &quot;bulk pricing starts at ten tickets&quot; {
+    assert subtotal(3) == 21
+    assert subtotal(9) == 63
+    assert subtotal(10) == 60
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="concurrency" class="level3">
+<h3 class="anchored" data-anchor-id="concurrency">08-concurrency</h3>
+<p><a href="08-concurrency/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace tasksdemo
+
+pub fn sum_to(count: u32) -&gt; u32 {
+    let total: u32 = 0
+    for i in 0..count {
+        total += i + 1
+    }
+    total
+}
+
+priv fn three_batches(count: u32) -&gt; u32 {
+    sum_to(count) + sum_to(count) + sum_to(count)
+}
+
+pub fn parallel_batches(count: u32) -&gt; u32 needs { std.tasks.Tasks } {
+    let (first, second, third) = all { sum_to(count), sum_to(count), sum_to(count) }
+    first + second + third
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    provide { std.tasks.PoolTasks } {
+        let _ = try { failing_batches()? } catch { BatchFailed { batch } =&gt; batch }
+        std.sys.Stdio.write_out(&quot;${parallel_batches(10)}\n&quot;)?
+    }
+}
+
+@derive(Copy)
+pub struct BatchFailed { pub batch: u32 }
+
+priv fn rejected_batch() -&gt; u32 fails { BatchFailed } {
+    fail BatchFailed { batch: 2 }
+}
+
+pub fn failing_batches() -&gt; u32 needs { std.tasks.Tasks } fails { BatchFailed } {
+    let (first, second, third) = all { sum_to(10), rejected_batch()?, sum_to(10) }
+    first + second + third
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="08-concurrency/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace tasksdemo
+
+test &quot;three tasks agree with sequential work&quot; {
+    provide { std.tasks.PoolTasks } {
+        assert parallel_batches(10) == three_batches(10)
+        assert parallel_batches(10) == 165
+        assert parallel_batches(0) == 0
+    }
+}
+
+test &quot;the parent catches a failed child&quot; {
+    provide { std.tasks.PoolTasks } {
+        let batch = try { failing_batches()? } catch { BatchFailed { batch } =&gt; batch }
+        assert batch == 2
+    }
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="testing" class="level3">
+<h3 class="anchored" data-anchor-id="testing">09-testing</h3>
+<p><a href="09-testing/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace testingdemo
+
+pub fn page_count(rows: u32) -&gt; u32 {
+    rows / 25
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;${page_count(26)}\n&quot;)?
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="09-testing/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace testingdemo
+
+test &quot;page boundaries round upward&quot; {
+    assert page_count(0) == 0
+    assert page_count(1) == 1
+    assert page_count(25) == 1
+    assert page_count(26) == 2
+}
+
+test &quot;generated row counts fit on their pages&quot; (seed: u64) {
+    let rows = (seed % 10000).to_u32()
+    let pages = page_count(rows)
+    assert pages * 25 &gt;= rows
+    if rows &gt; 0 { assert (pages - 1) * 25 &lt; rows }
+}
+
+test &quot;a file service can run entirely in memory&quot; {
+    provide { std.sys.MemFs } {
+        std.sys.write_text(&quot;rows.txt&quot;, &quot;26&quot;)?
+        let rows = std.num.parse_u64(std.sys.Fs.read_text(&quot;rows.txt&quot;)?)?
+        assert page_count(rows.to_u32()) == 2
+    }
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="ui" class="level3">
+<h3 class="anchored" data-anchor-id="ui">10-ui</h3>
+<p><a href="10-ui/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace interface
+
+@derive(Copy)
+pub enum Msg { Increment, Decrement, Reset }
+
+@derive(Copy)
+pub struct State { pub count: u32 = 0 }
+
+pub fn update(mut state: State, move msg: Msg) {
+    match move msg {
+        .Increment =&gt; state.count += 1,
+        .Decrement =&gt; { if state.count &gt; 0 { state.count -= 1 } },
+        .Reset =&gt; state.count = 0,
+    }
+}
+
+pub fn after_clicks(clicks: u32) -&gt; u32 {
+    let state = State {}
+    for _i in 0..clicks { update(mut state, .Increment) }
+    state.count
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;${after_clicks(0)}\n&quot;)?
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="10-ui/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace interface
+
+test &quot;decrement stops at zero&quot; {
+    let state = State {}
+    update(mut state, .Decrement)
+    assert state.count == 0
+    update(mut state, .Increment)
+    update(mut state, .Increment)
+    update(mut state, .Decrement)
+    assert state.count == 1
+    update(mut state, .Reset)
+    assert state.count == 0
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="performance" class="level3">
+<h3 class="anchored" data-anchor-id="performance">11-performance</h3>
+<p><a href="11-performance/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace speed
+
+pub fn sum_to(count: u32) -&gt; u32 {
+    (count.to_u64() * (count.to_u64() + 1) / 2).to_u32()
+}
+
+@budget(max_heap_allocs: 0)
+priv fn checked_sum(count: u32) -&gt; u32 {
+    sum_to(count)
+}
+
+pub fn bench_sum(mut b: std.perf.Bencher) -&gt; u64 {
+    let total: u64 = 0
+    while b.step() {
+        total = total.wrapping_add(sum_to(100).to_u64())
+    }
+    total
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;${sum_to(100)}\n&quot;)?
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="11-performance/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace speed
+
+test &quot;the formula preserves results without allocating&quot; {
+    assert checked_sum(0) == 0
+    assert checked_sum(1) == 1
+    assert checked_sum(100) == 5050
+    assert checked_sum(10000) == 50005000
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="ffi-wasm" class="level3">
+<h3 class="anchored" data-anchor-id="ffi-wasm">12-ffi-wasm</h3>
+<p><a href="12-ffi-wasm/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace foreign
+
+pub fn transform(value: u32) -&gt; u32 {
+    value * 4 + 2
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;${transform(7)}\n&quot;)?
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="12-ffi-wasm/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace foreign
+
+test &quot;native transform maps zero to two and seven to thirty&quot; {
+    assert transform(0) == 2
+    assert transform(7) == 30
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="12-ffi-wasm/host.c">host.c</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span class="pp">#</span><span class="pp">include</span> <span class="co">&lt;stdint.h&gt;</span>
+<span class="pp">#</span><span class="pp">include</span> <span class="co">&lt;stdio.h&gt;</span>
+
+<span class="kw">extern</span> <span class="dt">uint32_t</span> <span class="fu">lesson</span>(<span class="dt">uint32_t</span> input);
+
+<span class="dt">int</span> <span class="fu">main</span>(<span class="dt">void</span>) {
+    <span class="dt">uint32_t</span> result <span class="op">=</span> lesson(<span class="dv">7</span>);
+    printf(<span class="st">&quot;</span><span class="st">%u</span><span class="sc">\n</span><span class="st">&quot;</span>, result);
+    <span class="cf">return</span> result <span class="op">=</span><span class="op">=</span> <span class="dv">30</span> <span class="op">?</span> <span class="dv">0</span> <span class="op">:</span> <span class="dv">1</span>;
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="12-ffi-wasm/browser.blood">browser.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace foreign
+
+@export(&quot;lesson&quot;)
+pub fn browser(input: u32) -&gt; u32 {
+    transform(input)
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="style" class="level3">
+<h3 class="anchored" data-anchor-id="style">13-style</h3>
+<p><a href="13-style/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace idioms
+
+@derive(Copy)
+pub enum Door { Open, Closed, Locked }
+
+pub fn next(door: Door) -&gt; Door {
+    match door {
+        .Open =&gt; .Closed,
+        .Closed =&gt; .Locked,
+        .Locked =&gt; .Open,
+    }
+}
+
+pub fn door_code(transitions: u32) -&gt; u32 {
+    let door: Door = .Open
+    for _i in 0..transitions { door = next(door) }
+    match door { .Open =&gt; 0, .Closed =&gt; 1, .Locked =&gt; 2 }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let _ = update(.Open, .Lock)
+    std.sys.Stdio.write_out(&quot;${door_code(2)}\n&quot;)?
+}
+
+@derive(Copy)
+pub enum Msg { Open, Close, Lock }
+
+pub fn update(door: Door, msg: Msg) -&gt; Door {
+    match msg {
+        .Open =&gt; .Open,
+        .Close =&gt; .Closed,
+        .Lock =&gt; match door { .Closed =&gt; .Locked, .Open =&gt; .Open, .Locked =&gt; .Locked },
+    }
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="13-style/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace idioms
+
+test &quot;an open door cannot be locked&quot; {
+    assert update(.Open, .Lock) is .Open
+    assert update(.Closed, .Lock) is .Locked
+    assert update(.Locked, .Open) is .Open
+    assert update(.Open, .Close) is .Closed
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="naming" class="level3">
+<h3 class="anchored" data-anchor-id="naming">14-naming</h3>
+<p><a href="14-naming/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace vocabulary
+
+pub fn ordered(index: u64) -&gt; Vec&lt;u32&gt; {
+    let values: Vec&lt;u32&gt; = [10, 20, 30, 40]
+    let _ = values.remove(index) ?? 0
+    values
+}
+
+pub fn unordered(index: u64) -&gt; Vec&lt;u32&gt; {
+    let values: Vec&lt;u32&gt; = [10, 20, 30, 40]
+    let _ = values.swap_remove(index) ?? 0
+    values
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    for index in 0..4u64 {
+        std.sys.Stdio.write_out(&quot;$index: ${std.json.encode(ordered(index))} / ${std.json.encode(unordered(index))}\n&quot;)?
+    }
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="14-naming/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace vocabulary
+
+test &quot;complete vectors show each removal order&quot; {
+    let ordered_rows: Vec&lt;str&gt; = [&quot;[20,30,40]&quot;, &quot;[10,30,40]&quot;, &quot;[10,20,40]&quot;, &quot;[10,20,30]&quot;]
+    let unordered_rows: Vec&lt;str&gt; = [&quot;[40,20,30]&quot;, &quot;[10,40,30]&quot;, &quot;[10,20,40]&quot;, &quot;[10,20,30]&quot;]
+    for index in 0..4u64 {
+        assert std.json.encode(ordered(index)) == ordered_rows[index]
+        assert std.json.encode(unordered(index)) == unordered_rows[index]
+    }
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="traps" class="level3">
+<h3 class="anchored" data-anchor-id="traps">15-traps</h3>
+<p><a href="15-traps/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace recovery
+
+pub fn safe_lookup(index: u32) -&gt; u32 {
+    let values: Vec&lt;u32&gt; = [10, 20, 30]
+    values[index.to_u64()]
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;${safe_lookup(3)}\n&quot;)?
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="uiterminal-app" class="level3">
+<h3 class="anchored" data-anchor-id="uiterminal-app">10-ui/terminal-app</h3>
+<p><a href="10-ui/terminal-app/main.blood">main.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace termcounter
+
+pub fn apply(mut count: u32, command: str) -&gt; bool {
+    if command == &quot;quit&quot; { return false }
+    if command == &quot;+&quot; { count += 1 }
+    if command == &quot;reset&quot; { count = 0 }
+    if command.starts_with(&quot;set &quot;) {
+        let value = std.num.parse_u64(command[4..]) ?? count.to_u64()
+        if value &lt;= std.u32.MAX.to_u64() { count = value.to_u32() }
+    }
+    true
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    std.sys.Stdio.write_out(&quot;Type +, reset, or quit, then press Enter.\n&quot;)?
+    let count: u32 = 0
+    let chunk = std.bytes.Bytes.new()
+    let line = std.bytes.Bytes.new()
+    loop {
+        chunk.clear()
+        if std.sys.Stdio.read_in(mut chunk)? == 0 { break }
+        for byte in chunk.view_of() {
+            if byte == &#x27;\n&#x27; {
+                let command = line.to_str()?
+                let keep_running = apply(mut count, command.trim())
+                line.clear()
+                if !keep_running { return }
+                std.sys.Stdio.write_out(&quot;Count: $count\n&quot;)?
+            } else if byte != &#x27;\r&#x27; {
+                line.push_byte(byte)
+            }
+        }
+    }
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="10-ui/terminal-app/main_tests.blood">main_tests.blood</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode blood code-with-copy"><code class="sourceCode blood">namespace termcounter
+
+test &quot;set handles valid malformed and oversized input&quot; {
+    let count: u32 = 2
+    assert apply(mut count, &quot;set 42&quot;)
+    assert count == 42
+    assert apply(mut count, &quot;set nope&quot;)
+    assert count == 42
+    assert apply(mut count, &quot;set 4294967296&quot;)
+    assert count == 42
+    assert apply(mut count, &quot;set 0&quot;)
+    assert count == 0
+    assert !apply(mut count, &quot;quit&quot;)
+}</code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<!-- END SOLUTIONS -->
+</section>
+</section>
+<nav class="page-navigation"><div class="nav-page nav-page-previous"><a href="../10-ui/terminal-app/index.html" class="pagination-link"><i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Run a terminal counter</span></a></div><div class="nav-page nav-page-next"><a href="../sources.html" class="pagination-link"><span class="nav-page-text">Sources and coverage</span> <i class="bi bi-arrow-right-short"></i></a></div></nav></main></div><footer class="footer"><div class="nav-footer"><div class="nav-footer-left">Blood 0.0.19</div><div class="nav-footer-center"></div><div class="nav-footer-right">Built with Smalldocs</div></div></footer></body></html>

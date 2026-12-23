@@ -1,0 +1,6 @@
+namespace testingdemo
+
+@export("lesson")
+pub fn browser(input: u32) -> u32 {
+    page_count(input)
+}

@@ -1,0 +1,6 @@
+Package {
+    name: "testingdemo"
+    version: "0.1.0"
+    entry: "testingdemo.main"
+    ffi: Ffi { symbols: ["lesson"] }
+}

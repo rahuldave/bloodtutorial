@@ -1,0 +1,10 @@
+namespace vocabulary
+
+test "complete vectors show each removal order" {
+    let ordered_rows: Vec<str> = ["[20,30,40]", "[10,30,40]", "[10,20,40]", "[10,20,30]"]
+    let unordered_rows: Vec<str> = ["[40,20,30]", "[10,40,30]", "[10,20,40]", "[10,20,30]"]
+    for index in 0..4u64 {
+        assert std.json.encode(ordered(index)) == ordered_rows[index]
+        assert std.json.encode(unordered(index)) == unordered_rows[index]
+    }
+}

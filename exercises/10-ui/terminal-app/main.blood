@@ -1,0 +1,34 @@
+namespace termcounter
+
+pub fn apply(mut count: u32, command: str) -> bool {
+    if command == "quit" { return false }
+    if command == "+" { count += 1 }
+    if command == "reset" { count = 0 }
+    if command.starts_with("set ") {
+        let value = std.num.parse_u64(command[4..]) ?? count.to_u64()
+        if value <= std.u32.MAX.to_u64() { count = value.to_u32() }
+    }
+    true
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    std.sys.Stdio.write_out("Type +, reset, or quit, then press Enter.\n")?
+    let count: u32 = 0
+    let chunk = std.bytes.Bytes.new()
+    let line = std.bytes.Bytes.new()
+    loop {
+        chunk.clear()
+        if std.sys.Stdio.read_in(mut chunk)? == 0 { break }
+        for byte in chunk.view_of() {
+            if byte == '\n' {
+                let command = line.to_str()?
+                let keep_running = apply(mut count, command.trim())
+                line.clear()
+                if !keep_running { return }
+                std.sys.Stdio.write_out("Count: $count\n")?
+            } else if byte != '\r' {
+                line.push_byte(byte)
+            }
+        }
+    }
+}

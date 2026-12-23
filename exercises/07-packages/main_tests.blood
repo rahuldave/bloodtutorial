@@ -1,0 +1,8 @@
+namespace packagesdemo
+
+test "the library discount and app fee stay separate" {
+    assert total_price(0) == 3
+    assert total_price(3) == 24
+    assert total_price(9) == 66
+    assert total_price(10) == 63
+}

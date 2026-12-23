@@ -1,0 +1,14 @@
+namespace failures
+
+test "the root supplies a capacity layer" {
+    provide { Standard } {
+        assert checked_seats(6)? == 12
+    }
+}
+
+test "a typed catch handles the oversized request" {
+    provide { Standard } {
+        let seats = try { checked_seats(15)? } catch { TooMany { .. } => 24 }
+        assert seats == 24
+    }
+}

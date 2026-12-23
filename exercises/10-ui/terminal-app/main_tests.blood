@@ -1,0 +1,14 @@
+namespace termcounter
+
+test "set handles valid malformed and oversized input" {
+    let count: u32 = 2
+    assert apply(mut count, "set 42")
+    assert count == 42
+    assert apply(mut count, "set nope")
+    assert count == 42
+    assert apply(mut count, "set 4294967296")
+    assert count == 42
+    assert apply(mut count, "set 0")
+    assert count == 0
+    assert !apply(mut count, "quit")
+}

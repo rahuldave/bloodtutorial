@@ -1,0 +1,7 @@
+namespace recovery
+
+test "an out-of-range lookup is a handled failure" {
+    assert safe_lookup(0) == 10
+    assert safe_lookup(2) == 30
+    assert safe_lookup(3) == 999
+}

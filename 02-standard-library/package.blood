@@ -1,0 +1,6 @@
+Package {
+    name: "standard"
+    version: "0.1.0"
+    entry: "standard.main"
+    ffi: Ffi { symbols: ["lesson"] }
+}

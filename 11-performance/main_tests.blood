@@ -1,0 +1,5 @@
+namespace speed
+
+test "summing uses no heap allocations" {
+    assert checked_sum(100) == 5050
+}

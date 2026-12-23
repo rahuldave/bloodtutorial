@@ -1,0 +1,13 @@
+namespace interface
+
+test "decrement stops at zero" {
+    let state = State {}
+    update(mut state, .Decrement)
+    assert state.count == 0
+    update(mut state, .Increment)
+    update(mut state, .Increment)
+    update(mut state, .Decrement)
+    assert state.count == 1
+    update(mut state, .Reset)
+    assert state.count == 0
+}

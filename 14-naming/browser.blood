@@ -1,0 +1,11 @@
+namespace vocabulary
+
+@export("lesson")
+pub fn browser(input: u32) -> u32 {
+    ordered_second(input)
+}
+
+@export("alternate")
+pub fn browser_alternate(input: u32) -> u32 {
+    unordered_second(input)
+}

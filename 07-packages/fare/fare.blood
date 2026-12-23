@@ -1,0 +1,9 @@
+namespace fare
+
+pub fn subtotal(tickets: u32) -> u32 {
+    tickets * 7
+}
+
+test "each ticket costs seven" {
+    assert subtotal(3) == 21
+}

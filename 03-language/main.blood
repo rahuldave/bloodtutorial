@@ -1,0 +1,27 @@
+namespace syntax
+
+@derive(Copy)
+pub enum Shape {
+    Square(u32)
+    Rectangle { pub width: u32, pub height: u32 }
+}
+
+pub fn area(shape: Shape) -> u32 {
+    match shape {
+        .Square(side) => side * side,
+        .Rectangle { width, height } => width * height,
+    }
+}
+
+pub fn shape_area(size: u32) -> u32 {
+    let shape: Shape = if size % 2 == 0 {
+        .Square(size)
+    } else {
+        .Rectangle { width: size, height: 3 }
+    }
+    area(shape)
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${shape_area(5)}\n")?
+}

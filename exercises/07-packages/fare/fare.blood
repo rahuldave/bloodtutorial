@@ -1,0 +1,11 @@
+namespace fare
+
+pub fn subtotal(tickets: u32) -> u32 {
+    tickets * (if tickets >= 10 { 6 } else { 7 })
+}
+
+test "bulk pricing starts at ten tickets" {
+    assert subtotal(3) == 21
+    assert subtotal(9) == 63
+    assert subtotal(10) == 60
+}

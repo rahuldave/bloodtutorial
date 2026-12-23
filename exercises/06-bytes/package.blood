@@ -1,0 +1,6 @@
+Package {
+    name: "binary"
+    version: "0.1.0"
+    entry: "binary.main"
+    ffi: Ffi { symbols: ["lesson"] }
+}

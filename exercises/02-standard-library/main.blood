@@ -1,0 +1,13 @@
+namespace standard
+
+pub fn unique_count(count: u32) -> u32 {
+    let seen: Set<u32> = Set.new()
+    for i in 0..count {
+        let _ = seen.insert(i % 3)
+    }
+    seen.len().to_u32()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${unique_count(10)}\n")?
+}

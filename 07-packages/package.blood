@@ -1,0 +1,7 @@
+Package {
+    name: "packagesdemo"
+    version: "0.1.0"
+    entry: "packagesdemo.main"
+    ffi: Ffi { symbols: ["lesson"] }
+    deps: [Dep { name: "fare", source: .Path { path: "fare" } }]
+}

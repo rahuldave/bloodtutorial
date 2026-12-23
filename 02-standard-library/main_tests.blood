@@ -1,0 +1,12 @@
+namespace standard
+
+test "a set keeps one copy of each value" {
+    assert unique_count(0) == 0
+    assert unique_count(3) == 3
+    assert unique_count(10) == 4
+}
+
+test "text and JSON use typed helpers" {
+    assert std.num.parse_u64(" 42 ".trim())? == 42
+    assert std.json.decode<u64>(std.json.encode(42u64))? == 42
+}

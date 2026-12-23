@@ -1,0 +1,8 @@
+namespace tasksdemo
+
+test "scoped tasks agree with the pure calculation" {
+    provide { std.tasks.PoolTasks } {
+        assert parallel_batches(10) == two_batches(10)
+        assert parallel_batches(0) == 0
+    }
+}

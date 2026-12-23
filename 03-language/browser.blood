@@ -1,0 +1,6 @@
+namespace syntax
+
+@export("lesson")
+pub fn browser(input: u32) -> u32 {
+    shape_area(input)
+}

@@ -1,0 +1,435 @@
+[
+  {
+    "folder": "01-first-program",
+    "topic": "overview",
+    "namespace": "intro",
+    "title": "Build your first program",
+    "label": "Guests",
+    "output": "Seats",
+    "initial": 6,
+    "max": 1000,
+    "cases": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        100,
+        200
+      ]
+    ]
+  },
+  {
+    "folder": "02-standard-library",
+    "topic": "std",
+    "namespace": "standard",
+    "title": "Use the standard library",
+    "label": "Values to insert",
+    "output": "Distinct remainders",
+    "initial": 10,
+    "max": 1000,
+    "cases": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        10,
+        4
+      ]
+    ]
+  },
+  {
+    "folder": "03-language",
+    "topic": "language",
+    "namespace": "syntax",
+    "title": "Describe data and control flow",
+    "label": "Size",
+    "output": "Area",
+    "initial": 5,
+    "max": 1000,
+    "cases": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        8,
+        64
+      ]
+    ]
+  },
+  {
+    "folder": "04-ownership",
+    "topic": "ownership",
+    "namespace": "loans",
+    "title": "Borrow, change, and move values",
+    "label": "Starting score",
+    "output": "Total across both vectors",
+    "initial": 7,
+    "max": 1000,
+    "cases": [
+      [
+        0,
+        25
+      ],
+      [
+        7,
+        39
+      ],
+      [
+        10,
+        45
+      ]
+    ]
+  },
+  {
+    "folder": "05-effects",
+    "topic": "effects",
+    "namespace": "failures",
+    "title": "Declare services and failures",
+    "label": "Requested guests",
+    "output": "Seats, capped at 24",
+    "initial": 15,
+    "max": 100,
+    "cases": [
+      [
+        0,
+        0
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        12,
+        24
+      ],
+      [
+        15,
+        24
+      ]
+    ]
+  },
+  {
+    "folder": "06-bytes",
+    "topic": "bytes",
+    "namespace": "binary",
+    "title": "Read bytes and UTF-8 text",
+    "label": "Unsigned integer",
+    "output": "First little-endian byte",
+    "initial": 513,
+    "max": 65535,
+    "cases": [
+      [
+        0,
+        0
+      ],
+      [
+        255,
+        255
+      ],
+      [
+        256,
+        0
+      ],
+      [
+        513,
+        1
+      ]
+    ]
+  },
+  {
+    "folder": "07-packages",
+    "topic": "packages",
+    "namespace": "packagesdemo",
+    "title": "Split a program into packages",
+    "label": "Tickets",
+    "output": "Price including booking fee",
+    "initial": 3,
+    "max": 1000,
+    "cases": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        3,
+        24
+      ]
+    ]
+  },
+  {
+    "folder": "08-concurrency",
+    "topic": "concurrency",
+    "namespace": "tasksdemo",
+    "wasm": false,
+    "title": "Run scoped tasks",
+    "label": "Items per batch",
+    "output": "Total of two batches",
+    "initial": 10,
+    "max": 1000,
+    "cases": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        10,
+        110
+      ],
+      [
+        100,
+        10100
+      ]
+    ]
+  },
+  {
+    "folder": "09-testing",
+    "topic": "testing",
+    "namespace": "testingdemo",
+    "title": "Test boundaries and generated inputs",
+    "label": "Rows",
+    "output": "Pages of 25 rows",
+    "initial": 26,
+    "max": 10000,
+    "cases": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        25,
+        1
+      ],
+      [
+        26,
+        2
+      ],
+      [
+        1000,
+        40
+      ]
+    ]
+  },
+  {
+    "folder": "10-ui",
+    "topic": "ui",
+    "namespace": "interface",
+    "title": "Separate interface state from drawing",
+    "label": "Increment messages",
+    "output": "Counter value",
+    "initial": 0,
+    "max": 1000,
+    "cases": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        7,
+        7
+      ]
+    ],
+    "mode": "counter"
+  },
+  {
+    "folder": "11-performance",
+    "topic": "perf",
+    "namespace": "speed",
+    "title": "Measure before tuning",
+    "label": "Integers to sum",
+    "output": "Sum",
+    "initial": 100,
+    "max": 10000,
+    "cases": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        100,
+        5050
+      ],
+      [
+        1000,
+        500500
+      ]
+    ]
+  },
+  {
+    "folder": "12-ffi-wasm",
+    "topic": "ffi",
+    "namespace": "foreign",
+    "title": "Call Blood from C and JavaScript",
+    "label": "Input",
+    "output": "Three times the input plus one",
+    "initial": 7,
+    "max": 10000,
+    "cases": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        7,
+        22
+      ]
+    ]
+  },
+  {
+    "folder": "13-style",
+    "topic": "style",
+    "namespace": "idioms",
+    "title": "Represent valid states",
+    "label": "Transitions from open",
+    "output": "Door state: 0 open, 1 closed, 2 locked",
+    "initial": 2,
+    "max": 1000,
+    "cases": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        5,
+        2
+      ]
+    ]
+  },
+  {
+    "folder": "14-naming",
+    "topic": "naming",
+    "namespace": "vocabulary",
+    "title": "Read the promises in names",
+    "label": "Index to remove",
+    "output": "Second value after remove",
+    "initial": 1,
+    "max": 3,
+    "cases": [
+      [
+        0,
+        30
+      ],
+      [
+        1,
+        30
+      ],
+      [
+        2,
+        20
+      ],
+      [
+        3,
+        20
+      ]
+    ],
+    "alternate": [
+      [
+        0,
+        20
+      ],
+      [
+        1,
+        40
+      ],
+      [
+        2,
+        20
+      ],
+      [
+        3,
+        20
+      ]
+    ]
+  },
+  {
+    "folder": "15-traps",
+    "topic": "traps",
+    "namespace": "recovery",
+    "title": "Handle misses before they become traps",
+    "label": "Index into [10, 20, 30]",
+    "output": "Value, or 999 for a missing index",
+    "initial": 3,
+    "max": 10,
+    "cases": [
+      [
+        0,
+        10
+      ],
+      [
+        2,
+        30
+      ],
+      [
+        3,
+        999
+      ],
+      [
+        10,
+        999
+      ]
+    ]
+  },
+  {"folder":"10-ui/terminal-app","topic":"terminal","namespace":"termcounter","title":"Run a terminal counter","wasm":false,"cases":[]}
+]

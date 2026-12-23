@@ -1,0 +1,8 @@
+namespace idioms
+
+test "an open door cannot be locked" {
+    assert update(.Open, .Lock) is .Open
+    assert update(.Closed, .Lock) is .Locked
+    assert update(.Locked, .Open) is .Open
+    assert update(.Open, .Close) is .Closed
+}

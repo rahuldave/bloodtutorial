@@ -1,0 +1,6 @@
+Package {
+    name: "loans"
+    version: "0.1.0"
+    entry: "loans.main"
+    ffi: Ffi { symbols: ["lesson"] }
+}
